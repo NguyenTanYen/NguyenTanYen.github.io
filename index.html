@@ -403,4 +403,16 @@ var ref='';try{var h=new URL(document.referrer).hostname;if(h!==location.hostnam
 fetch(U,{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({kind:'visit',vid:vid,page:page,ref:ref,device:matchMedia('(max-width:760px)').matches?'Điện thoại':'Máy tính',lang:navigator.language})}).catch(function(){})
 }catch(e){}}
 send();addEventListener('hashchange',send)})()</script>
+<style id="ui">
+#hire .hb{background:linear-gradient(135deg,#0b1b3a,#123a63);border-radius:20px;padding:30px 36px 32px;margin-bottom:18px;color:#fff}
+#hire .hb .back{display:inline-block;margin:0;padding:0;color:#7dd3fc;text-decoration:none;font-size:.95rem}
+#hire .hb h2{color:#fff;font-size:2.2rem;margin:10px 0 8px!important;padding:0}
+#hire .hb .lead{color:#dbe7f6;max-width:none!important;margin:0;text-wrap:balance}
+#hire .svc{gap:18px}
+#hire .svc>*{background:var(--card);border:1px solid var(--line);border-top:3px solid #15678f;border-radius:16px;padding:20px 22px}
+#hire h3.sub{margin:40px 0 16px}
+#hire #job>p:empty{display:none}#hire #job{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px 30px}
+@media(max-width:760px){#hire .hb{padding:22px 20px 24px}#hire .hb h2{font-size:1.8rem}#hire .hb .lead{text-wrap:pretty}#hire #job{padding:20px 16px}}
+</style>
+<script id="hb">(function(){var b=document.querySelector('#hire .back'),l=document.querySelector('#hire .lead');if(!b||!l)return;var d=document.createElement('div');d.className='hb';b.parentNode.insertBefore(d,b);for(var n=d.nextSibling;n;){var x=n.nextSibling;d.appendChild(n);if(n===l)break;n=x}})()</script>
 </body></html>
