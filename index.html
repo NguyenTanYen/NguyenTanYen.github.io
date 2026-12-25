@@ -124,9 +124,13 @@ h1{font-size:clamp(2.1rem,4.6vw,3.2rem);font-weight:700;letter-spacing:-.03em}
 <style>footer p{color:var(--mute);font-size:.9rem}footer .phone{color:var(--ink);font-size:1.1rem}footer .btns{margin-top:0}.mail{font:600 clamp(1.2rem,4vw,1.9rem) var(--disp);overflow-wrap:anywhere}</style>
 <section id="contact"><footer class="wrap">
 <h2>Contact</h2>
-<a class="mail" href="mailto:tanyen.909@gmail.com">tanyen.909@gmail.com</a>
-<p class="phone">Phone and Zalo: <a href="tel:+84382217010">(+84) 382 217 010</a></p>
-<div class="btns"><a class="btn main" href="https://zalo.me/0382217010">Chat on Zalo</a><a class="btn" href="tel:+84382217010">Call</a><a class="btn" href="https://www.facebook.com/nguyentanyen.nty">Facebook</a><a class="btn" href="https://www.instagram.com/_nguyentanyen.nty_">Instagram</a></div>
+<ul class="ct">
+<li><a class="btn main" href="https://mail.google.com/mail/?view=cm&fs=1&to=tanyen.909@gmail.com">Gmail</a><span>tanyen.909@gmail.com</span></li>
+<li><a class="btn" href="https://zalo.me/0382217010">Zalo</a><span>(+84) 382 217 010</span></li>
+<li><a class="btn" href="tel:+84382217010">Call</a><span>(+84) 382 217 010</span></li>
+<li><a class="btn" href="https://www.facebook.com/nguyentanyen.nty">Facebook</a><span>nguyentanyen.nty</span></li>
+<li><a class="btn" href="https://www.instagram.com/_nguyentanyen.nty_">Instagram</a><span>_nguyentanyen.nty_</span></li>
+</ul>
 <p>I am looking for a Data Analyst internship where I can build and evaluate data-driven tools.</p>
 </footer></section>
 <script>
@@ -145,8 +149,8 @@ h1{font-size:clamp(2.1rem,4.6vw,3.2rem);font-weight:700;letter-spacing:-.03em}
 '#education h3':['Trường Đại học Công nghệ Kỹ thuật TP. Hồ Chí Minh (HCM-UTE)'],
 '#education .wrap>p':['Công nghệ thông tin, chuyên ngành Hệ thống thông tin · GPA 3.2/4.0 · 09/2023 – 08/2027 (dự kiến)<br>Học bổng VGSP (Quỹ Thiện Chí), 2025–2026. Học bổng khuyến khích học tập, học kỳ 2, 2025–2026.'],
 '.tl li':['<a href="https://www.facebook.com/MediaandEventCenterUTE">Cộng tác viên truyền thông, MECUTE</a><small>Đoàn Thanh niên HCM-UTE, 2023 – nay</small>','Gia sư Toán tự do<small>Đánh giá trình độ và xây dựng lộ trình học riêng cho học sinh, 2024 – nay</small>','Tình nguyện viên đội truyền thông<small>Xuân tình nguyện, Mùa hè xanh, Tiếp sức mùa thi, 2023 – 2026</small>'],
-'footer>p':['Điện thoại và Zalo: <a href="tel:+84382217010">(+84) 382 217 010</a>','Tôi đang tìm vị trí thực tập Data Analyst, nơi tôi có thể xây dựng và đánh giá các công cụ dựa trên dữ liệu.'],
-'#contact .btn':['Nhắn Zalo','Gọi điện','Facebook','Instagram']};
+'footer>p':['Tôi đang tìm vị trí thực tập Data Analyst, nơi tôi có thể xây dựng và đánh giá các công cụ dựa trên dữ liệu.'],
+'#contact .btn':['Gmail','Zalo','Gọi điện','Facebook','Instagram']};
 const all=Object.entries(V).flatMap(([q,v])=>[...document.querySelectorAll(q)].map((e,i)=>[e,e.innerHTML,v[i]]));
 const b=document.createElement('button');
 b.type='button';b.style.cssText='font:700 .85rem var(--disp);border:1.5px solid var(--accent);background:none;color:var(--accent);border-radius:6px;padding:2px 10px;cursor:pointer';
@@ -161,4 +165,21 @@ m=m||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
 const th=x=>{m=x;R.dataset.theme=x;t.textContent=x==='dark'?'☀':'☾';t.setAttribute('aria-label',x==='dark'?'Light mode':'Dark mode')};
 t.onclick=()=>{th(m==='dark'?'light':'dark');try{localStorage.setItem('theme',m)}catch(e){}};th(m)})();
 </script>
+<style>
+.hero p,.proj li,.grid p,#education .wrap>p,.tl small{text-align:justify;text-wrap:pretty}
+.hero{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:56px}
+.hero .term,.hero p{max-width:600px}
+.hero .btns{display:grid;grid-template-columns:repeat(4,1fr);max-width:600px}
+.btn{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px}
+nav,nav div{align-items:center}
+.proj{grid-template-columns:260px minmax(0,1fr)}.proj h3{color:var(--ink)}.proj li{max-width:none}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.grid>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 24px}
+.ct{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:12px}
+.ct li{display:flex;align-items:center;gap:16px}
+.ct .btn{flex:0 0 132px}
+.ct span{min-width:0;overflow-wrap:anywhere;font:500 1rem var(--disp)}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);gap:32px}.proj,.grid{grid-template-columns:minmax(0,1fr)}.hero .btns{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.hero p,.proj li,.grid p,#education .wrap>p,.tl small{text-align:left}.ct .btn{flex-basis:112px}}
+</style>
 </body></html>
