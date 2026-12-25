@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Quản trị · TanYen</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fc;color:#0f172a;font:15px/1.6 'Be Vietnam Pro',system-ui,sans-serif}
+header{background:#0b1b3a;color:#fff;padding:22px 16px}header div,main{max-width:860px;margin:auto}
+header small{color:#7dd3fc;letter-spacing:1px}header h1{margin:2px 0 0;font-size:1.4rem}
+main{padding:20px 16px 40px}h2{font-size:1.1rem;margin:28px 0 8px}
+article{background:#fff;border:1px solid #dbe4f0;border-radius:14px;padding:18px 20px;margin-bottom:14px}
+article b{font-size:1.05rem}small{color:#64748b;overflow-wrap:anywhere}p{margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+a,button,select{font:600 .9rem 'Be Vietnam Pro',system-ui,sans-serif;color:#15678f;background:#fff;border:1px solid #c5d6e8;border-radius:9px;padding:8px 14px;text-decoration:none;cursor:pointer}
+a:first-child{background:#15678f;border-color:#15678f;color:#fff}#reload{background:#fff}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.scroll{overflow-x:auto;background:#fff;border:1px solid #dbe4f0;border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:13px}th{color:#64748b;font-weight:600;background:#f8fafd}td,th{text-align:left;padding:9px 12px;border-bottom:1px solid #e8eef7;white-space:nowrap}
+[hidden]{display:none}#app>button{margin-right:8px}#gbtn{min-height:44px}
+</style></head><body>
+<header><div><small>&lt;TanYen /&gt; ADMIN</small><h1>Yêu cầu hợp tác</h1></div></header><main>
+<div id="login"><p>Đăng nhập bằng tài khoản quản trị để xem yêu cầu.</p><div id="gbtn"></div></div>
+<div id="app" hidden><button id="reload">Tải lại</button><button id="out">Đăng xuất</button><div id="box"></div>
+<h2>Lượt truy cập</h2><p id="sum"></p><div class="scroll"><table id="log"></table></div>
+</div>
+<p id="msg" role="status"></p>
+</main>
+<script>
+const API = 'https://script.google.com/macros/s/AKfycbxdnIFtRP20ItV2QG4Vef4XAizfEzforBorhbqxTeAZRqhkMR0aVUxzCdd-nw8ofuubkg/exec';
+const CLIENT_ID = '630593847032-qa3v2903t8movalp1tso0l39ic5ndl40.apps.googleusercontent.com';
+let token = '';
+const $ = i => document.getElementById(i);
+const el = (tag, text) => { const e = document.createElement(tag); if (text) e.textContent = text; return e; };
+function card(r) {
+  const a = el('article'), acts = el('div'); acts.className = 'acts';
+  a.append(el('b', r.name), el('br'), el('small', new Date(+r.time).toLocaleString('vi-VN') + ' · ' + r.type + ' · ' + (r.budget || 'chưa nêu ngân sách')), el('p', r.detail),
+    el('small', r.email + (r.phone ? ' · ' + r.phone.replace(/^'/, '') : '')));
+  const mail = el('a', 'Trả lời qua Gmail');
+  mail.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(r.email) + '&su=' + encodeURIComponent('Về yêu cầu của bạn');
+  acts.append(mail);
+  const digits = r.phone.replace(/\D/g, '');
+  if (digits.length >= 9) { const z = el('a', 'Zalo'); z.href = 'https://zalo.me/' + digits; acts.append(z); }
+  const s = el('select');
+  ['Mới', 'Đã liên hệ', 'Xong'].forEach(v => s.add(new Option(v, v, false, v === r.status)));
+  s.onchange = () => call('status', { id: r.id, status: s.value });
+  const x = el('button', 'Xóa');
+  x.onclick = () => { if (confirm('Xóa vĩnh viễn yêu cầu của ' + r.name + '?')) call('remove', { id: r.id }); };
+  acts.append(s, x); a.append(acts); return a;
+}
+function showVisits(v) {
+    $('sum').textContent = 'Tổng ' + v.total + ' lượt · ' + v.visitors + ' khách (ẩn danh) · hôm nay ' + v.today + ' lượt';
+    const tr = (cells, tag) => { const t = el('tr'); cells.forEach(c => t.append(el(tag, c))); return t; };
+    $('log').replaceChildren(tr(['Thời gian', 'Khách', 'Trang', 'Nguồn', 'Thiết bị', 'Ngôn ngữ'], 'th'),
+      ...v.recent.map(r => tr([new Date(r.time).toLocaleString('vi-VN'), r.visitor.slice(0, 6), r.page === 'hire' ? 'Hợp tác' : 'Trang chính', r.source || 'Trực tiếp', r.device, r.lang], 'td')));
+}
+function view(logged) { $('app').hidden = !logged; $('login').hidden = logged; }
+function logout(text) {
+  token = ''; sessionStorage.removeItem('t'); view(false);
+  $('box').replaceChildren(); $('log').replaceChildren(); $('sum').textContent = ''; $('msg').textContent = text || '';
+}
+async function call(action, extra) {
+  $('msg').textContent = 'Đang tải…';
+  try {
+    const res = await fetch(API, { method: 'POST', body: JSON.stringify({ kind: 'admin', token, action, ...extra }) });
+    const d = await res.json();
+    if (d.auth === false) return logout('Tài khoản này không có quyền hoặc phiên đã hết hạn.');
+    if (!d.ok) { $('msg').textContent = d.error || 'Có lỗi, thử lại nhé.'; return; }
+    view(true); sessionStorage.setItem('t', token);
+    $('msg').textContent = d.rows.length ? d.rows.length + ' yêu cầu' : 'Chưa có yêu cầu nào';
+    $('box').replaceChildren(...d.rows.map(card)); showVisits(d.visits);
+  } catch (e) { $('msg').textContent = 'Không kết nối được máy chủ.'; }
+}
+$('reload').onclick = () => call('data');
+$('out').onclick = () => { if (window.google) google.accounts.id.disableAutoSelect(); logout(); };
+function start() {
+  google.accounts.id.initialize({ client_id: CLIENT_ID, callback: r => { token = r.credential; call('data'); } });
+  google.accounts.id.renderButton($('gbtn'), { theme: 'filled_blue', size: 'large', text: 'signin_with', locale: 'vi' });
+  token = sessionStorage.getItem('t') || ''; if (token) call('data');
+}
+</script>
+<script src="https://accounts.google.com/gsi/client" async onload="start()"></script>
+</body></html>
