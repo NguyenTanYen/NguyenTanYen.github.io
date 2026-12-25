@@ -116,13 +116,18 @@ h1{font-size:clamp(2.1rem,4.6vw,3.2rem);font-weight:700;letter-spacing:-.03em}
 </style>
 <section id="education"><div class="wrap">
 <h2>Education and activities</h2>
-<h3>Ho Chi Minh City University of Technology and Engineering (HCM-UTE)</h3>
-<p>Information Technology, Information Systems major · GPA 3.2/4.0 · 09/2023 – 08/2027 (expected)<br>VGSP Scholarship (Thien Chi Fund), 2025–2026. Academic Merit Scholarship, Semester 2, 2025–2026.</p>
-<ul class="tl">
-<li><a href="https://www.facebook.com/MediaandEventCenterUTE">Media Collaborator, MECUTE</a><small>HCM-UTE Youth Union, 2023 – present</small></li>
-<li>Freelance Math Tutor<small>Assessed students' levels and built personalised study plans, 2024 – present</small></li>
-<li>Volunteer, media team<small>Spring Volunteer, Green Summer, Exam Season Support, 2023 – 2026</small></li>
-</ul>
+<div class="edu">
+<div class="edu-top"><div><h3><span class="en">Ho Chi Minh City University of Technology and Engineering (HCM-UTE)</span><span class="vi">Trường Đại học Công nghệ Kỹ thuật TP. Hồ Chí Minh (HCM-UTE)</span></h3>
+<p><span class="en">Information Technology · Information Systems major</span><span class="vi">Công nghệ thông tin · Chuyên ngành Hệ thống thông tin</span></p>
+<span class="when">09/2023 – 08/2027 <span class="en">(expected)</span><span class="vi">(dự kiến)</span></span></div>
+<div class="gpa"><b>3.2<i>/4.0</i></b><span>GPA</span></div></div>
+<ul class="awards"><li><b><span class="en">VGSP Scholarship</span><span class="vi">Học bổng VGSP</span></b><span><span class="en">Thien Chi Fund · 2025–2026</span><span class="vi">Quỹ Thiện Chí · 2025–2026</span></span></li><li><b><span class="en">Academic Merit Scholarship</span><span class="vi">Học bổng khuyến khích học tập</span></b><span><span class="en">Semester 2 · 2025–2026</span><span class="vi">Học kỳ 2 · 2025–2026</span></span></li></ul>
+</div>
+<div class="acts3">
+<div class="act"><h4><a href="https://www.facebook.com/MediaandEventCenterUTE"><span class="en">Media Collaborator, MECUTE</span><span class="vi">Cộng tác viên truyền thông, MECUTE</span></a></h4><small><span class="en">2023 – present</span><span class="vi">2023 – nay</span></small><p><span class="en">HCM-UTE Youth Union</span><span class="vi">Đoàn Thanh niên HCM-UTE</span></p></div>
+<div class="act"><h4><span class="en">Freelance Math Tutor</span><span class="vi">Gia sư Toán tự do</span></h4><small><span class="en">2024 – present</span><span class="vi">2024 – nay</span></small><p><span class="en">Assessed students' levels and built personalised study plans.</span><span class="vi">Đánh giá trình độ và xây dựng lộ trình học riêng cho học sinh.</span></p></div>
+<div class="act"><h4><span class="en">Volunteer, media team</span><span class="vi">Tình nguyện viên đội truyền thông</span></h4><small>2023 – 2026</small><p><span class="en">Spring Volunteer, Green Summer, Exam Season Support.</span><span class="vi">Xuân tình nguyện, Mùa hè xanh, Tiếp sức mùa thi.</span></p></div>
+</div>
 </div></section>
 
 <style>footer p{color:var(--mute);font-size:.9rem}footer .phone{color:var(--ink);font-size:1.1rem}footer .btns{margin-top:0}.mail{font:600 clamp(1.2rem,4vw,1.9rem) var(--disp);overflow-wrap:anywhere}</style>
@@ -207,9 +212,6 @@ $('jz').onclick=async()=>{if(!F.reportValidity())return;try{await navigator.clip
 '.proj li':['Xây dựng backend FastAPI với 183 REST endpoint trên MySQL (58 bảng, 10 view) và cầu nối chỉ đọc để đồng bộ bài quiz đã chấm từ Moodle.','Viết bộ phân tích bằng Pandas tính độ khó, độ phân biệt câu hỏi và mức đạt chuẩn đầu ra, kèm khoảng tin cậy Wilson 95%.','Kiểm chứng dữ liệu bằng hơn 320 test pytest và kiểm thử E2E trên Moodle 4.5 thật: khớp 760/760 câu trả lời.','Làm sạch và phân tích 2.064 tin tuyển dụng IT, khai phá 44 luật kết hợp kỹ năng.','So sánh các mô hình dự đoán lương. Linear Regression tốt nhất (R² = 0,71, RMSE khoảng 7,6 triệu VND), hơn Random Forest và GBT.','Thiết kế star schema theo Kimball gồm 6 dimension và 5 fact table, khoảng 590K bản ghi vòng đua.','Xây dựng pipeline SSIS chạy lại được và truy vấn cube SSAS bằng MDX.','Cài đặt hơn 20 thuật toán tìm kiếm, CSP và Q-Learning, so sánh trên giao diện đồ họa.'],
 '.grid h3':['Python','SQL và dữ liệu','Đánh giá mô hình','Công cụ và ngoại ngữ','Web và triển khai','Phân tích thiết kế hệ thống'],
 '.grid p':['Pandas, FastAPI, SQLAlchemy, pytest, PyTorch, gỡ lỗi, module tái sử dụng','MySQL, SQL Server (T-SQL), kiểm tra dữ liệu, ETL với SSIS, star schema, OLAP (SSAS, MDX), Hadoop','Chia train/test, precision, recall, F1, ROC-AUC, RMSE, MAE, R², Linear Regression, Random Forest, GBT','Git, GitHub, Power BI, Excel, Ubuntu. Tiếng Anh VSTEP bậc 3 (B1), đọc được tài liệu kỹ thuật','REST API, FastAPI; React và Docker Compose trong đồ án đánh giá chuẩn đầu ra','Sơ đồ Use Case, Activity, Sequence, ERD, kiến trúc hệ thống'],
-'#education h3':['Trường Đại học Công nghệ Kỹ thuật TP. Hồ Chí Minh (HCM-UTE)'],
-'#education .wrap>p':['Công nghệ thông tin, chuyên ngành Hệ thống thông tin · GPA 3.2/4.0 · 09/2023 – 08/2027 (dự kiến)<br>Học bổng VGSP (Quỹ Thiện Chí), 2025–2026. Học bổng khuyến khích học tập, học kỳ 2, 2025–2026.'],
-'.tl li':['<a href="https://www.facebook.com/MediaandEventCenterUTE">Cộng tác viên truyền thông, MECUTE</a><small>Đoàn Thanh niên HCM-UTE, 2023 – nay</small>','Gia sư Toán tự do<small>Đánh giá trình độ và xây dựng lộ trình học riêng cho học sinh, 2024 – nay</small>','Tình nguyện viên đội truyền thông<small>Xuân tình nguyện, Mùa hè xanh, Tiếp sức mùa thi, 2023 – 2026</small>'],
 'footer>p':['Tôi đang tìm vị trí thực tập CNTT: backend, web, dữ liệu, cơ sở dữ liệu hoặc phân tích hệ thống.'],
 '#contact .btn':['Gmail','Zalo','Gọi điện','Facebook','Instagram']};
 const all=Object.entries(V).flatMap(([q,v])=>[...document.querySelectorAll(q)].map((e,i)=>[e,e.innerHTML,v[i]]));
@@ -305,4 +307,15 @@ section{border-top:0;padding:44px 0}
 @media(max-width:760px){.topbar{position:static}}
 </style>
 <style>.hero .btns .ask{grid-column:1/-1;border-style:dashed}</style>
+<style>
+.edu{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;border-left:4px solid var(--accent)}
+.edu-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}.edu h3{font-size:1.15rem}.edu p{margin:8px 0 12px;color:var(--mute)}
+.when{display:inline-block;font:.8rem var(--disp);border:1px solid var(--line);border-radius:99px;padding:3px 12px}
+.gpa{text-align:center;flex:none;border:1px solid var(--line);border-radius:12px;padding:10px 18px}.gpa b{display:block;font:700 1.9rem var(--disp);color:var(--accent)}.gpa i{font:400 .9rem var(--disp);color:var(--mute)}.gpa span{font:.75rem var(--disp);color:var(--mute)}
+.awards{list-style:none;margin:20px 0 0;padding:18px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.awards li{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px}.awards li::before{content:"★";grid-row:span 2;color:var(--mark);font-size:1.2rem}.awards span{font-size:.86rem;color:var(--mute)}
+.acts3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.act{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}.act h4{margin:0 0 6px;font:700 .98rem var(--disp);line-height:1.4}.act small{font:.78rem var(--disp);color:var(--mark)}.act p{margin:8px 0 0;font-size:.9rem;color:var(--mute)}
+@media(max-width:760px){.awards,.acts3{grid-template-columns:minmax(0,1fr)}.edu{padding:18px}.edu-top{flex-direction:column}}
+</style>
 </body></html>
