@@ -222,4 +222,12 @@ nav,nav div{align-items:center}
 #job{max-width:none}
 @media(max-width:760px){.ct{grid-template-columns:minmax(0,1fr)}}
 </style>
+<script>
+(()=>{const q=s=>[...document.querySelectorAll(s)];
+const L=[[q('#jt option'),['Website / API','Data analysis','Database / Data warehouse','Other'],['Website / API','Phân tích dữ liệu','Cơ sở dữ liệu / Kho dữ liệu','Khác']],
+[q('.term em'),['"Data Analyst Intern"','"Python"','"SQL"','"Power BI"','"now, 3 days/week on-site"'],['"Thực tập Data Analyst"','"Python"','"SQL"','"Power BI"','"đi làm ngay, 3 ngày/tuần"']],
+[q('.tags span').filter(e=>e.textContent==='Search algorithms'),['Search algorithms'],['Thuật toán tìm kiếm']]];
+const run=()=>{const v=document.documentElement.lang==='vi';L.forEach(([els,en,vi])=>els.forEach((e,i)=>e.textContent=(v?vi:en)[i]));document.getElementById('js').textContent=''};
+new MutationObserver(run).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});run()})();
+</script>
 </body></html>
