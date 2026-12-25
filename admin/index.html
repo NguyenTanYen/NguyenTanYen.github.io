@@ -14,15 +14,73 @@ a:first-child{background:#15678f;border-color:#15678f;color:#fff}#reload{backgro
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .scroll{overflow-x:auto;background:#fff;border:1px solid #dbe4f0;border-radius:14px}
 table{width:100%;border-collapse:collapse;font-size:13px}th{color:#64748b;font-weight:600;background:#f8fafd}td,th{text-align:left;padding:9px 12px;border-bottom:1px solid #e8eef7;white-space:nowrap}
-[hidden]{display:none}#app>button{margin-right:8px}#gbtn{min-height:44px}
+[hidden]{display:none}.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.tabs .on{background:#0b1b3a;border-color:#0b1b3a;color:#fff}
+details{background:#fff;border:1px solid #dbe4f0;border-radius:12px;padding:12px 16px;margin-bottom:10px}details details{background:#f8fafd;margin-top:8px}summary{cursor:pointer;font-weight:600;overflow-wrap:anywhere}
+.f{margin-top:12px}.f label{display:block;font-weight:600;font-size:.85rem;color:#475569;margin-bottom:4px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+input,textarea{width:100%;font:inherit;padding:8px 10px;border:1px solid #c5d6e8;border-radius:9px;background:#fff;color:inherit;resize:vertical}.del{color:#b91c1c}.add{margin-top:8px}
+.bar{position:sticky;bottom:0;background:#f4f7fc;padding:12px 0;display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid #dbe4f0}#save{background:#15678f;border-color:#15678f;color:#fff}
+@media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}}#app>button{margin-right:8px}#gbtn{min-height:44px}
 </style></head><body>
 <header><div><small>&lt;TanYen /&gt; ADMIN</small><h1>Yêu cầu hợp tác</h1></div></header><main>
 <div id="login"><p>Đăng nhập bằng tài khoản quản trị để xem yêu cầu.</p><div id="gbtn"></div></div>
-<div id="app" hidden><button id="reload">Tải lại</button><button id="out">Đăng xuất</button><div id="box"></div>
-<h2>Lượt truy cập</h2><p id="sum"></p><div class="scroll"><table id="log"></table></div>
+<div id="app" hidden><div class="tabs"><button id="t1" class="on">Yêu cầu</button><button id="t2">Sửa nội dung trang</button><button id="reload">Tải lại</button><button id="out">Đăng xuất</button></div><div id="p1"><div id="box"></div>
+<h2>Lượt truy cập</h2><p id="sum"></p><div class="scroll"><table id="log"></table></div></div>
+<div id="p2" hidden><p>Sửa xong bấm <strong>Lưu và đăng</strong>. Trang portfolio cập nhật khi người xem tải lại, không cần vào GitHub.</p><div id="editor"></div>
+<div class="bar"><button id="save">Lưu và đăng</button><button id="view">Xem trang</button><button id="undo">Lấy lại bản trước</button><button id="reset">Về nội dung gốc</button></div></div>
 </div>
 <p id="msg" role="status"></p>
 </main>
+<script>
+(()=>{
+const bi=['bi'],long=['long'],s=['s'];
+const SCHEMA=[
+['hero','Giới thiệu',{pill:['Nhãn trạng thái',bi],role:['Vị trí',bi],intro:['Đoạn giới thiệu',long],closing:['Câu cuối trang',long]}],
+['contact','Liên hệ',{email:['Gmail',s],phone:['Số điện thoại / Zalo',s],facebook:['Facebook (tên sau facebook.com/)',s],instagram:['Instagram (tên tài khoản)',s]}],
+['edu','Học vấn',{school:['Trường',bi],major:['Ngành',bi],when:['Thời gian',bi],gpa:['GPA (ví dụ 3.2/4.0)',s]}],
+['jobs','Kinh nghiệm',[{title:['Vị trí',bi],company:['Công ty',bi],when:['Thời gian',bi],groups:['Nhóm công việc',[{heading:['Tiêu đề nhóm (có thể để trống)',bi],bullets:['Mỗi dòng là một ý',long]}]],tags:['Công nghệ (cách nhau bằng dấu phẩy)',bi]}]],
+['projects','Dự án (dự án đầu tiên hiển thị nổi bật)',[{title:['Tên dự án',bi],meta:['Vai trò / thời gian',bi],bullets:['Mỗi dòng là một ý',long],tags:['Công nghệ (cách nhau bằng dấu phẩy)',bi],links:['Đường dẫn',[{url:['Địa chỉ https://',s],label:['Chữ trên nút',bi]}]]}]],
+['activities','Hoạt động',[{title:['Tên hoạt động',bi],time:['Thời gian',bi],desc:['Mô tả',long],url:['Đường dẫn (không bắt buộc)',s]}]],
+['skills','Kỹ năng',[{title:['Nhóm kỹ năng',bi],text:['Nội dung',long]}]]];
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const btn=(x,f,c)=>{const b=el('button',c,x);b.type='button';b.onclick=f;return b};
+let data=null,root=null,changed=()=>{};
+const blank=fields=>Object.fromEntries(Object.entries(fields).map(([k,[,t]])=>[k,Array.isArray(t[0])||typeof t[0]==='object'?[]:t[0]==='s'?'':{en:'',vi:''}]));
+const input=(value,area,set,ph)=>{const i=el(area?'textarea':'input');i.value=value||'';i.placeholder=ph||'';if(area)i.rows=Math.min(10,Math.max(3,String(value||'').split('\n').length+1));i.oninput=()=>{set(i.value);changed()};return i};
+function fields(box,obj,def){
+  for(const [key,[label,type]] of Object.entries(def)){
+    const w=el('div','f');w.append(el('label',0,label));
+    if(typeof type[0]==='object'){if(!Array.isArray(obj[key]))obj[key]=[];list(w,obj[key],type[0])}
+    else if(type[0]==='s')w.append(input(obj[key],false,v=>obj[key]=v));
+    else{const o=obj[key]=obj[key]||{en:'',vi:''},two=el('div','two');
+      for(const [l,n] of [['vi','Tiếng Việt'],['en','English']])two.append(input(o[l],type[0]==='long',v=>o[l]=v,n));w.append(two)}
+    box.append(w);
+  }
+}
+function list(box,arr,def){
+  const holder=el('div');box.append(holder);
+  const draw=(open)=>{
+    holder.replaceChildren(...arr.map((item,i)=>{
+      const d=el('details'),sm=el('summary'),first=Object.values(item)[0];d.open=i===open;
+      sm.textContent=(i+1)+'. '+((first&&(first.vi||first.en))||(typeof first==='string'&&first)||'(mục mới)');d.append(sm);fields(d,item,def);
+      const bar=el('div','acts');
+      const move=n=>{const j=i+n;if(j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]];changed();draw(j)};
+      bar.append(btn('↑ Lên',()=>move(-1)),btn('↓ Xuống',()=>move(1)),btn('Xóa mục này',()=>{if(confirm('Xóa mục này? Chỉ mất hẳn khi bạn bấm Lưu.')){arr.splice(i,1);changed();draw(-1)}},'del'));
+      d.append(bar);return d}));
+  };
+  draw(-1);box.append(btn('+ Thêm mục',()=>{arr.push(blank(def));changed();draw(arr.length-1)},'add'));
+}
+window.Editor={
+  mount(container,content,onChange){
+    data=JSON.parse(JSON.stringify(content));root=container;changed=()=>onChange&&onChange(data);
+    root.replaceChildren(...SCHEMA.map(([key,title,def])=>{
+      const d=el('details','sec');d.append(el('summary',0,title));
+      if(Array.isArray(def)){if(!Array.isArray(data[key]))data[key]=[];list(d,data[key],def[0])}else{data[key]=data[key]||{};fields(d,data[key],def)}
+      return d}));
+  },
+  value(){return data}
+};
+})();
+</script>
 <script>
 const API = 'https://script.google.com/macros/s/AKfycbxdnIFtRP20ItV2QG4Vef4XAizfEzforBorhbqxTeAZRqhkMR0aVUxzCdd-nw8ofuubkg/exec';
 const CLIENT_ID = '630593847032-qa3v2903t8movalp1tso0l39ic5ndl40.apps.googleusercontent.com';
@@ -61,13 +119,44 @@ async function call(action, extra) {
   try {
     const res = await fetch(API, { method: 'POST', body: JSON.stringify({ kind: 'admin', token, action, ...extra }) });
     const d = await res.json();
-    if (d.auth === false) return logout('Tài khoản này không có quyền hoặc phiên đã hết hạn.');
+    if (d.auth === false) return logout('Tài khoản này không có quyền hoặc phiên đã hết hạn. Đăng nhập lại, bản đang sửa vẫn được giữ.');
     if (!d.ok) { $('msg').textContent = d.error || 'Có lỗi, thử lại nhé.'; return; }
     view(true); sessionStorage.setItem('t', token);
     $('msg').textContent = d.rows.length ? d.rows.length + ' yêu cầu' : 'Chưa có yêu cầu nào';
     $('box').replaceChildren(...d.rows.map(card)); showVisits(d.visits);
+    content = d.content; hasPrev = d.hasPrev;
+    if (action === 'save' || action === 'undo' || action === 'reset') { dirty = false; sessionStorage.removeItem('draft'); loaded = false; $('msg').textContent = 'Đã lưu và đăng lên trang.'; }
+    if (!$('p2').hidden && !loaded) await openEditor();
   } catch (e) { $('msg').textContent = 'Không kết nối được máy chủ.'; }
 }
+let content = null, hasPrev = false, loaded = false, dirty = false;
+function original() {
+  return new Promise((ok, bad) => {
+    const f = document.createElement('iframe'); f.hidden = true;
+    f.onload = () => { try { ok(f.contentWindow.CMS.read()); } catch (e) { bad(e); } f.remove(); };
+    f.src = '/?me=1&raw=1'; document.body.append(f);
+  });
+}
+async function openEditor() {
+  if (loaded) return;
+  try {
+    let draft = null; try { draft = JSON.parse(sessionStorage.getItem('draft')); } catch (e) {}
+    const start = draft || content || await original();
+    Editor.mount($('editor'), start, d => { dirty = true; sessionStorage.setItem('draft', JSON.stringify(d)); });
+    loaded = true; dirty = !!draft; if (draft) $('msg').textContent = 'Đang mở bản sửa chưa lưu.';
+  } catch (e) { $('msg').textContent = 'Không đọc được nội dung trang. Bấm Tải lại rồi thử lần nữa.'; }
+}
+function tab(n) {
+  $('p1').hidden = n !== 1; $('p2').hidden = n !== 2;
+  $('t1').className = n === 1 ? 'on' : ''; $('t2').className = n === 2 ? 'on' : '';
+  if (n === 2) openEditor();
+}
+$('t1').onclick = () => tab(1); $('t2').onclick = () => tab(2);
+$('save').onclick = () => { if (loaded && confirm('Đăng nội dung này lên trang portfolio?')) call('save', { content: Editor.value() }); };
+$('view').onclick = () => window.open('/?me=1', '_blank');
+$('undo').onclick = () => { if (!hasPrev) { $('msg').textContent = 'Chưa có bản trước.'; return; } if (confirm('Đăng lại bản đã lưu trước đó?')) call('undo'); };
+$('reset').onclick = () => { if (confirm('Bỏ mọi nội dung đã sửa và hiện lại nội dung gốc của trang?')) call('reset'); };
+window.addEventListener('beforeunload', e => { if (dirty) e.preventDefault(); });
 $('reload').onclick = () => call('data');
 $('out').onclick = () => { if (window.google) google.accounts.id.disableAutoSelect(); logout(); };
 function start() {
