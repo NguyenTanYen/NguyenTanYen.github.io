@@ -49,7 +49,7 @@ h1{font-size:clamp(2.1rem,4.6vw,3.2rem);font-weight:700;letter-spacing:-.03em}
 <p>Fourth-year Information Systems student at HCM-UTE, graduating 08/2027. I build web back ends, design databases and data warehouses, analyse data and experiment with AI algorithms, and I back my work with automated tests and clear documentation.</p>
 <div class="chips"><span>Backend / Web</span><span>Data / BI</span><span>Database</span><span><span class="en">System analysis</span><span class="vi">Phân tích hệ thống</span></span><span>AI / ML</span></div>
 <div class="term"><i>● ● ● &nbsp;~/whoami.py</i><div><b>role</b> = <span class="en"><em>"IT Intern"</em></span><span class="vi"><em>"Thực tập sinh CNTT"</em></span><br><b>focus</b> = [<em>"backend"</em>, <em>"data"</em>, <em>"database"</em>, <em>"analysis"</em>]<br><b>stack</b> = [<em>"Python"</em>, <em>"SQL"</em>, <em>"FastAPI"</em>, <em>"Power BI"</em>]<br><b>available</b> = <span class="en"><em>"now, 3 days/week on-site"</em></span><span class="vi"><em>"đi làm ngay, 3 ngày/tuần"</em></span></div></div>
-<div class="btns"><a class="btn main" href="#projects">View projects</a><a class="btn" href="https://github.com/NguyenTanYen">GitHub</a><a class="btn" href="https://kaggle.com/nguyentanyen">Kaggle</a><a class="btn" href="#contact">Contact me</a></div>
+<div class="btns"><a class="btn main" href="#projects">View projects</a><a class="btn" href="https://github.com/NguyenTanYen">GitHub</a><a class="btn" href="https://kaggle.com/nguyentanyen">Kaggle</a><a class="btn" href="#contact">Contact me</a><a class="btn ask" href="#hire">Send me a work request →</a></div>
 </div>
 <div class="win"><i>● ● ● &nbsp;tanyen.jpg</i><img src="avatar.jpg" alt="Nguyen Tan Yen smiling, seated in a conference hall" width="720" height="900"></div>
 </div>
@@ -155,21 +155,32 @@ html[lang=vi] .en,html:not([lang=vi]) .vi{display:none}
 <h3 class="sub"><span class="en">Send a request</span><span class="vi">Gửi yêu cầu</span></h3>
 <p><span class="en">I take on freelance work. Tell me what you need and I will reply with questions and a quote.</span><span class="vi">Mình nhận dự án cá nhân. Bạn mô tả nhu cầu, mình sẽ liên hệ lại để trao đổi và báo giá.</span></p>
 <form id="job">
+<input id="jw" name="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
 <label for="jn"><span class="en">Your name</span><span class="vi">Họ tên</span><input id="jn" required maxlength="80" autocomplete="name"></label>
-<label for="jc"><span class="en">Email or phone / Zalo</span><span class="vi">Email hoặc SĐT / Zalo</span><input id="jc" required maxlength="100"></label>
+<label for="jc"><span class="en">Email (I reply here)</span><span class="vi">Email (mình trả lời qua đây)</span><input id="jc" type="email" required maxlength="100" autocomplete="email" pattern="[^@\s]+@[^@\s]+\.[^@\s]+"></label>
+<label for="jp"><span class="en">Phone / Zalo (optional)</span><span class="vi">SĐT / Zalo (không bắt buộc)</span><input id="jp" type="tel" maxlength="30" autocomplete="tel"></label>
 <label for="jt"><span class="en">Type of work</span><span class="vi">Loại công việc</span><select id="jt"><option>Website / API</option><option>Data analysis / Phân tích dữ liệu</option><option>Database / Data warehouse</option><option>Other / Khác</option></select></label>
-<label for="jb"><span class="en">Budget and deadline (optional)</span><span class="vi">Ngân sách, thời hạn (không bắt buộc)</span><input id="jb" maxlength="100"></label>
+<label for="jb" class="full"><span class="en">Budget and deadline (optional)</span><span class="vi">Ngân sách, thời hạn (không bắt buộc)</span><input id="jb" maxlength="100"></label>
 <label for="jd" class="full"><span class="en">Describe the job</span><span class="vi">Mô tả công việc</span><textarea id="jd" rows="5" required maxlength="1200"></textarea></label>
-<label class="full agree" for="ja"><input type="checkbox" id="ja" required><span class="en">I agree that Tan Yen uses this information only to contact me and quote this job. It is not sold or shared. I can ask for it to be deleted at tanyen.909@gmail.com.</span><span class="vi">Tôi đồng ý để Tấn Yên dùng thông tin này chỉ để liên hệ và báo giá công việc. Thông tin không bị bán hay chia sẻ. Tôi có thể yêu cầu xóa qua tanyen.909@gmail.com.</span></label>
+<label class="full agree" for="ja"><input type="checkbox" id="ja" required><span class="en">I agree that Tan Yen stores this information and uses it only to contact me and quote this job. It is not sold or shared. I can ask for it to be deleted at tanyen.909@gmail.com.</span><span class="vi">Tôi đồng ý để Tấn Yên lưu và dùng thông tin này chỉ để liên hệ và báo giá công việc. Thông tin không bị bán hay chia sẻ. Tôi có thể yêu cầu xóa qua tanyen.909@gmail.com.</span></label>
 <div class="full acts"><button type="submit"><span class="en">Send with Gmail</span><span class="vi">Gửi qua Gmail</span></button><button type="button" id="jz"><span class="en">Copy, then send on Zalo</span><span class="vi">Sao chép để gửi Zalo</span></button></div>
 <p class="full" id="js" role="status"></p>
 </form>
 </div></section>
 <script>
 (()=>{const F=document.getElementById('job'),$=i=>document.getElementById(i),vi=()=>document.documentElement.lang==='vi';
-const text=()=>[(vi()?'Họ tên: ':'Name: ')+$('jn').value,(vi()?'Liên hệ: ':'Contact: ')+$('jc').value,(vi()?'Loại việc: ':'Type: ')+$('jt').value,(vi()?'Ngân sách, thời hạn: ':'Budget, deadline: ')+$('jb').value,'',$('jd').value].join('\n');
-F.addEventListener('submit',e=>{e.preventDefault();window.open('https://mail.google.com/mail/?view=cm&fs=1&to=tanyen.909@gmail.com&su='+encodeURIComponent('[Job] '+$('jt').value+' - '+$('jn').value)+'&body='+encodeURIComponent(text()),'_blank','noopener');
-$('js').textContent=vi()?'Gmail đã mở ở tab mới. Bạn bấm Gửi trong đó thì mình mới nhận được.':'Gmail opened in a new tab. Press Send there so it reaches me.'});
+const text=()=>[(vi()?'Họ tên: ':'Name: ')+$('jn').value,'Email: '+$('jc').value,(vi()?'SĐT / Zalo: ':'Phone / Zalo: ')+$('jp').value,(vi()?'Loại việc: ':'Type: ')+$('jt').value,(vi()?'Ngân sách, thời hạn: ':'Budget, deadline: ')+$('jb').value,'',$('jd').value].join('\n');
+// Dán URL web app (kết thúc bằng /exec) vào API để lưu yêu cầu và báo mail
+const API='',B=F.querySelector('[type=submit]');
+if(API)B.innerHTML='<span class="en">Send request</span><span class="vi">Gửi yêu cầu</span>';
+const gmail=()=>{window.open('https://mail.google.com/mail/?view=cm&fs=1&to=tanyen.909@gmail.com&su='+encodeURIComponent('[Job] '+$('jt').value+' - '+$('jn').value)+'&body='+encodeURIComponent(text()),'_blank','noopener');
+$('js').textContent=vi()?'Gmail đã mở ở tab mới. Bạn bấm Gửi trong đó thì mình mới nhận được.':'Gmail opened in a new tab. Press Send there so it reaches me.'};
+F.addEventListener('submit',async e=>{e.preventDefault();if(!API)return gmail();
+B.disabled=true;$('js').textContent=vi()?'Đang gửi…':'Sending…';
+try{const r=await fetch(API,{method:'POST',body:JSON.stringify({name:$('jn').value,email:$('jc').value,phone:$('jp').value,type:$('jt').value,budget:$('jb').value,detail:$('jd').value,web:$('jw').value})});
+if(!(await r.json()).ok)throw 0;F.reset();$('js').textContent=vi()?'Đã nhận yêu cầu. Mình sẽ trả lời qua email của bạn.':'Request received. I will reply to your email.'}
+catch(x){$('js').textContent=vi()?'Chưa gửi được. Bạn gửi qua tanyen.909@gmail.com hoặc Zalo giúp mình.':'Not sent. Please use tanyen.909@gmail.com or Zalo.'}
+B.disabled=false});
 $('jz').onclick=async()=>{if(!F.reportValidity())return;try{await navigator.clipboard.writeText(text());$('js').innerHTML=(vi()?'Đã sao chép. Dán vào ':'Copied. Paste it into ')+'<a href="https://zalo.me/0382217010" target="_blank" rel="noopener">Zalo</a>.'}catch(e){$('js').textContent=vi()?'Không sao chép được, bạn dùng nút Gmail nhé.':'Copy failed, please use the Gmail button.'}}})();
 </script>
 <section id="contact"><footer class="wrap">
@@ -188,7 +199,7 @@ $('jz').onclick=async()=>{if(!F.reportValidity())return;try{await navigator.clip
 'nav div a':['Dự án','Kỹ năng','Học vấn','Liên hệ'],
 '.role':['Ứng viên thực tập CNTT · TP. Hồ Chí Minh'],
 '.hero p':['Sinh viên năm 4 ngành Công nghệ thông tin, chuyên ngành Hệ thống thông tin tại HCM-UTE, dự kiến tốt nghiệp 08/2027. Tôi làm backend web, thiết kế cơ sở dữ liệu và kho dữ liệu, phân tích dữ liệu, thử nghiệm thuật toán AI, kèm kiểm thử tự động và tài liệu rõ ràng.'],
-'.hero .btn':['Xem dự án','GitHub','Kaggle','Liên hệ'],
+'.hero .btn':['Xem dự án','GitHub','Kaggle','Liên hệ','Gửi yêu cầu hợp tác →'],
 'h2':['Dự án','Kỹ năng','Học vấn và hoạt động','','Liên hệ'],
 '.proj h3':['Hệ thống đánh giá chuẩn đầu ra','Phân tích thị trường việc làm IT trên Hadoop','Kho dữ liệu Formula 1','Giải bài toán 8-Puzzle'],
 '.proj .meta p':['Đóng góp chính, nhóm 2 người<br>09–11/2026','Data Analyst','BI Developer','03–05/2025'],
@@ -293,4 +304,5 @@ section{border-top:0;padding:44px 0}
 .btn{font:700 .86rem var(--disp);white-space:nowrap;padding:10px 6px}
 @media(max-width:760px){.topbar{position:static}}
 </style>
+<style>.hero .btns .ask{grid-column:1/-1;border-style:dashed}</style>
 </body></html>
