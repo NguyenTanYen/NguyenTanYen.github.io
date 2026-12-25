@@ -378,4 +378,16 @@ header.wrap{max-width:none;padding:0}
 @media(prefers-reduced-motion:reduce){.proj,.grid>div{transition:none}}
 </style>
 <style>#intern .sub{margin:32px 0 14px}#intern .edu h3{margin:0}#intern .acts3{margin-top:0}</style>
+<style id="mob">@media(max-width:760px){
+html{scroll-padding-top:104px}
+.topbar nav{display:block;position:relative;padding:8px 16px 4px}
+.topbar nav b{display:flex;align-items:center;height:42px}
+.topbar nav div{display:flex;flex-wrap:nowrap;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0;justify-content:space-between}
+.topbar nav div a{flex:none;display:flex;align-items:center;min-height:42px;padding:0 2px;font-size:.85rem}
+.topbar nav div button{position:absolute;top:9px;right:16px;height:40px;min-width:44px}
+.topbar nav div button:nth-last-of-type(2){right:68px}
+h2{font-size:1.55rem}section{padding:36px 0}.hero{padding-top:32px;padding-bottom:40px}
+.hero p,.proj li,.grid p{text-align:left}#job .acts button{flex:1 1 100%;min-height:46px}
+}</style>
+<style id="eq">@supports(grid-template-rows:subgrid){.acts3 .act{display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:0;align-content:start}.acts3 .act>*{align-self:start}}</style>
 </body></html>
