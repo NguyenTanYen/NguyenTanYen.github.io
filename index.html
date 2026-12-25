@@ -472,4 +472,80 @@ var g=document.querySelector('#hire .show');if(g){var p=document.createElement('
 #projects .proj li{font-size:.95rem}
 }
 </style>
+<script id="cms">
+(()=>{
+const API=window.API_URL||'',KEY='cms1',D=document;
+const q=(s,r=D)=>r.querySelector(s),qa=(s,r=D)=>[...r.querySelectorAll(s)];
+const E=(tag,cls,...kids)=>{const e=D.createElement(tag);if(cls)e.className=cls;e.append(...kids.filter(Boolean));return e};
+const bi=v=>{v=v||{};const a=E('span','en',v.en||v.vi||''),b=E('span','vi',v.vi||v.en||'');return [a,b]};
+const T=(tag,v,cls)=>E(tag,cls,...bi(v));
+const lines=v=>{const a=String(v&&v.en||'').split('\n').filter(x=>x.trim()),b=String(v&&v.vi||'').split('\n').filter(x=>x.trim());return Array.from({length:Math.max(a.length,b.length)},(_,i)=>({en:a[i],vi:b[i]}))};
+const csv=v=>{const a=String(v&&v.en||'').split(',').map(x=>x.trim()).filter(Boolean),b=String(v&&v.vi||'').split(',').map(x=>x.trim()).filter(Boolean);return Array.from({length:Math.max(a.length,b.length)},(_,i)=>({en:a[i],vi:b[i]}))};
+const link=(url,kids,cls)=>{const a=E('a',cls,...kids);if(/^https:\/\//.test(url||'')){a.href=url;a.target='_blank';a.rel='noopener'}return a};
+const swap=(el,v)=>{if(!el||!v)return;const n=el.cloneNode(false);n.append(...bi(v));el.replaceWith(n)};
+const ul=v=>E('ul','',...lines(v).map(x=>T('li',x)));
+const tags=v=>E('div','tags',...csv(v).map(x=>T('span',x)));
+function apply(c){
+if(!c||c.v!==1)return;
+const h=c.hero||{};swap(q('.pill'),h.pill);swap(q('.role'),h.role);swap(q('.hero p'),h.intro);swap(q('#contact footer>p'),h.closing);
+const k=c.contact,li=qa('.ct li');
+if(k&&li.length===5){const d=String(k.phone||'').replace(/\D/g,''),loc=d.startsWith('84')?'0'+d.slice(2):d;
+[[k.email,'https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(k.email||'')],[k.phone,'https://zalo.me/'+loc],[k.phone,'tel:+84'+loc.replace(/^0/,'')],[k.facebook,'https://www.facebook.com/'+encodeURIComponent(k.facebook||'')],[k.instagram,'https://www.instagram.com/'+encodeURIComponent(k.instagram||'')]]
+.forEach(([t,u],i)=>{q('a',li[i]).href=u;q(':scope>span',li[i]).textContent=t||''})}
+const pw=q('#projects .wrap');
+if(pw&&Array.isArray(c.projects)){qa('.proj',pw).forEach(e=>e.remove());c.projects.forEach(p=>pw.append(E('article','proj',
+E('div','meta',T('h3',p.title),T('p',p.meta),...(p.links||[]).filter(l=>l.url).map(l=>link(l.url,bi(l.label)))),
+E('div','',ul(p.bullets),tags(p.tags)))))}
+const edu=q('#intern .edu'),eh=edu&&edu.previousElementSibling;
+if(eh&&Array.isArray(c.jobs)){qa('#intern .job').forEach(e=>e.remove());c.jobs.forEach((j,i)=>{const box=E('div','job',
+E('div','job-top',E('div','',T('h3',j.title),T('p',j.company)),T('span',j.when,'when')),
+...(j.groups||[]).flatMap(g=>[g.heading&&(g.heading.en||g.heading.vi)?T('h4',g.heading):null,ul(g.bullets)]),tags(j.tags));
+if(i)box.style.marginTop='16px';eh.before(box)})}
+const u=c.edu;if(u&&edu){swap(q('h3',edu),u.school);swap(q('p',edu),u.major);swap(q('.when',edu),u.when);const g=q('.gpa b',edu);if(g){const [val,max]=String(u.gpa||'').split('/');g.replaceChildren(val||'',E('i','',max?'/'+max:''))}}
+const ac=q('.acts3');
+if(ac&&Array.isArray(c.activities))ac.replaceChildren(...c.activities.map(a=>E('div','act',E('h4','',...(a.url?[link(a.url,bi(a.title))]:bi(a.title))),T('small',a.time),T('p',a.desc))));
+const gr=q('#skills .grid');
+if(gr&&Array.isArray(c.skills))gr.replaceChildren(...c.skills.map(s=>E('div','',T('h3',s.title),T('p',s.text))));
+}
+// Đọc nội dung đang hiển thị để trang quản trị có sẵn dữ liệu gốc
+function read(){
+const btn=qa('nav div button')[0];const start=D.documentElement.lang;
+const one=()=>{const l=D.documentElement.lang,other=l==='vi'?'en':'vi';
+const t=e=>{if(!e)return'';const n=e.cloneNode(true);qa('.'+other,n).forEach(x=>x.remove());return n.textContent.trim()};
+const all=(s,r)=>qa(s,r).map(t),k=qa('.ct li>span').map(t),g=q('.edu .gpa b');
+return {hero:{pill:t(q('.pill')),role:t(q('.role')),intro:t(q('.hero p')),closing:t(q('#contact footer>p'))},
+contact:{email:k[0],phone:k[1],facebook:k[3],instagram:k[4]},
+projects:qa('.proj').map(p=>({title:t(q('h3',p)),meta:t(q('.meta p',p)),links:qa('.meta a',p).map(a=>({url:a.href,label:t(a)})),bullets:all('li',p).join('\n'),tags:all('.tags span',p).join(', ')})),
+jobs:qa('#intern .job').map(j=>{const groups=[];let head='';[...j.children].forEach(x=>{if(x.tagName==='H4')head=t(x);if(x.tagName==='UL'){groups.push({heading:head,bullets:all('li',x).join('\n')});head=''}});
+return {title:t(q('h3',j)),company:t(q('.job-top p',j)),when:t(q('.when',j)),groups,tags:all('.tags span',j).join(', ')}}),
+edu:{school:t(q('.edu h3')),major:t(q('.edu p')),when:t(q('.edu .when')),gpa:g?g.textContent.trim():''},
+activities:qa('.acts3 .act').map(a=>({title:t(q('h4',a)),time:t(q('small',a)),desc:t(q('p',a)),url:q('h4 a',a)?q('h4 a',a).href:''})),
+skills:qa('#skills .grid>div').map(s=>({title:t(q('h3',s)),text:t(q('p',s))}))}};
+const a=one();btn.click();const b=one();btn.click();
+const en=start==='en'?a:b,vi=start==='en'?b:a;
+const plain=new Set(['url','email','phone','facebook','instagram','gpa']);
+const mix=(x,y,key)=>Array.isArray(x)?x.map((v,i)=>mix(v,y[i],key)):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).map(n=>[n,mix(x[n],y[n],n)])):plain.has(key)?x:{en:x,vi:y};
+const out=mix(en,vi);out.contact=en.contact;out.v=1;return out}
+window.CMS={apply,read};
+if(!API||/[?&]raw=1/.test(location.search))return;
+let old=null;try{old=localStorage.getItem(KEY);if(old)apply(JSON.parse(old))}catch(e){}
+fetch(API,{method:'POST',body:JSON.stringify({kind:'content'})}).then(r=>r.json()).then(d=>{
+if(!d.ok)return;const s=d.content?JSON.stringify(d.content):null;
+try{if(s===old)return;if(s){localStorage.setItem(KEY,s);apply(d.content)}else{localStorage.removeItem(KEY);if(old)location.reload()}}catch(e){if(s)apply(d.content)}
+}).catch(()=>{});
+})();
+</script>
+<style id="hc">
+#hire .hb{text-align:center;padding:40px 24px}
+#hire .hb h2,#hire .hb h3{text-align:center}
+#hire .hb p{max-width:620px;margin-left:auto;margin-right:auto;text-wrap:balance}
+#hire .svc>div{text-align:center;padding:26px 22px}
+#hire .svc h3{text-wrap:balance}
+#hire .svc p{text-wrap:balance;margin-bottom:0}
+#hire .proof{text-wrap:balance}
+#hire .show figcaption{text-wrap:pretty}
+#hire .hb{display:flex;flex-direction:column;align-items:center}
+#hire .hb .lead{max-width:640px!important;margin:0 auto}
+#hire .hb h2{width:100%;justify-content:center}
+</style>
 </body></html>
