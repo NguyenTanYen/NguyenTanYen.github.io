@@ -17,7 +17,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th{color:#64748b;font-w
 [hidden]{display:none}.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.tabs .on{background:#0b1b3a;border-color:#0b1b3a;color:#fff}
 details{background:#fff;border:1px solid #dbe4f0;border-radius:12px;padding:12px 16px;margin-bottom:10px}details details{background:#f8fafd;margin-top:8px}summary{cursor:pointer;font-weight:600;overflow-wrap:anywhere}
 .f{margin-top:12px}.f label{display:block;font-weight:600;font-size:.85rem;color:#475569;margin-bottom:4px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-input,textarea{width:100%;font:inherit;padding:8px 10px;border:1px solid #c5d6e8;border-radius:9px;background:#fff;color:inherit;resize:vertical}.del{color:#b91c1c}.add{margin-top:8px}
+input,textarea,select{width:100%;font:inherit;padding:8px 10px;border:1px solid #c5d6e8;border-radius:9px;background:#fff;color:inherit;resize:vertical}.del{color:#b91c1c}.add{margin-top:8px}
 .bar{position:sticky;bottom:0;background:#f4f7fc;padding:12px 0;display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid #dbe4f0}#save{background:#15678f;border-color:#15678f;color:#fff}
 @media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}}#app>button{margin-right:8px}#gbtn{min-height:44px}
 </style></head><body>
@@ -34,6 +34,7 @@ input,textarea{width:100%;font:inherit;padding:8px 10px;border:1px solid #c5d6e8
 (()=>{
 const bi=['bi'],long=['long'],s=['s'];
 const SCHEMA=[
+['style','Cách căn chữ',{align:['Đoạn văn trên trang',['sel',[['justify','Căn đều hai bên'],['left','Căn trái']]]]}],
 ['hero','Giới thiệu',{pill:['Nhãn trạng thái',bi],role:['Vị trí',bi],intro:['Đoạn giới thiệu',long],closing:['Câu cuối trang',long]}],
 ['contact','Liên hệ',{email:['Gmail',s],phone:['Số điện thoại / Zalo',s],facebook:['Facebook (tên sau facebook.com/)',s],instagram:['Instagram (tên tài khoản)',s]}],
 ['edu','Học vấn',{school:['Trường',bi],major:['Ngành',bi],when:['Thời gian',bi],gpa:['GPA (ví dụ 3.2/4.0)',s]}],
@@ -49,7 +50,8 @@ const input=(value,area,set,ph)=>{const i=el(area?'textarea':'input');i.value=va
 function fields(box,obj,def){
   for(const [key,[label,type]] of Object.entries(def)){
     const w=el('div','f');w.append(el('label',0,label));
-    if(typeof type[0]==='object'){if(!Array.isArray(obj[key]))obj[key]=[];list(w,obj[key],type[0])}
+    if(type[0]==='sel'){const s=el('select');for(const [v,n] of type[1]){const o=el('option',0,n);o.value=v;s.append(o)}obj[key]=obj[key]||type[1][0][0];s.value=obj[key];s.onchange=()=>{obj[key]=s.value;changed()};w.append(s)}
+    else if(typeof type[0]==='object'){if(!Array.isArray(obj[key]))obj[key]=[];list(w,obj[key],type[0])}
     else if(type[0]==='s')w.append(input(obj[key],false,v=>obj[key]=v));
     else{const o=obj[key]=obj[key]||{en:'',vi:''},two=el('div','two');
       for(const [l,n] of [['vi','Tiếng Việt'],['en','English']])two.append(input(o[l],type[0]==='long',v=>o[l]=v,n));w.append(two)}
