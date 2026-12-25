@@ -53,7 +53,7 @@ h1{font-size:clamp(2.1rem,4.6vw,3.2rem);font-weight:700;letter-spacing:-.03em}
 <div class="hero">
 <div>
 <div class="pill"><span class="en">Open to IT internships</span><span class="vi">Đang tìm thực tập CNTT</span></div>
-<h1>Nguyen Tan <span class="hl">Yen</span></h1>
+<h1><span class="en">Nguyen Tan <span class="hl">Yen</span></span><span class="vi">Nguyễn Tấn <span class="hl">Yên</span></span></h1>
 <div class="role">IT Intern candidate · Ho Chi Minh City</div>
 <p>Fourth-year Information Systems student at HCM-UTE, graduating 08/2027. I build web back ends, design databases and data warehouses, analyse data and experiment with AI algorithms, and I back my work with automated tests and clear documentation.</p>
 <div class="chips"><span>Backend / Web</span><span>Data / BI</span><span>Database</span><span><span class="en">System analysis</span><span class="vi">Phân tích hệ thống</span></span><span>AI / ML</span></div>
@@ -557,14 +557,14 @@ try{if(s===old)return;if(s){localStorage.setItem(KEY,s);apply(d.content)}else{lo
 #hire .hb .lead{max-width:640px!important;margin:0 auto}
 #hire .hb h2{width:100%;justify-content:center}
 </style>
-<script id="fit">
+<style id="m2">@media(max-width:760px){.wrap{padding-left:16px;padding-right:16px}header.wrap{padding:0}section{padding:32px 0}p,li{font-size:.95rem;line-height:1.7}html[lang="en"] :is(p,li){hyphens:auto}.hero{display:flex;flex-direction:column;align-items:center;gap:16px;padding:24px 18px 32px}.hero .win{order:-1;width:148px;height:148px;flex:none;border-radius:50%;overflow:hidden;border:3px solid #7dd3fc;padding:0;background:none}.hero .win>i{display:none}.hero .win img{width:100%;height:100%;max-width:none;object-fit:cover;object-position:35% 22%;border-radius:0;box-shadow:none}.hero>div:first-child{display:flex;flex-direction:column;align-items:center;width:100%;text-align:center}.hero h1{font-size:2.1rem}.hero .role{font-size:1.05rem;text-wrap:balance}.hero p{width:100%}html:not([data-align="left"]) .hero .chips,.hero .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}html:not([data-align="left"]) .hero .chips>*,.hero .chips>*{flex:0 0 auto;margin:0}.hero .btns{order:1;width:100%;max-width:none}.hero .term{order:2;width:100%;max-width:none;text-align:left;font-size:.72rem}.hero .term div{padding:10px 12px}.job,.edu,.act,.grid>div{padding:18px 16px}#projects .proj{padding:18px 16px}.job ul,.proj ul{padding-left:18px}.act p,.act small{font-size:.9rem}.job h3,.edu h3,.job h4{text-wrap:balance}.edu .when,.edu .gpa{margin:10px 8px 0 0!important;vertical-align:top}#projects .proj .meta p{flex:0 0 100%;margin:0}}@media(max-width:380px){.topbar nav{padding-left:12px;padding-right:12px}.topbar nav div{flex-wrap:wrap;column-gap:12px}.topbar nav div a{font-size:.8rem;padding:0;min-height:34px}}</style><script id="fit">
 /* Đoạn ngắn hoặc ô hẹp mà căn đều làm giãn chữ thì bỏ căn đều cho đoạn đó */
 (()=>{
 const run=()=>{
 const els=[...document.querySelectorAll('p,li,dd')];els.forEach(e=>e.classList.remove('nj'));
 const r=document.createRange();
 els.filter(e=>{if(!e.offsetParent)return false;const cs=getComputedStyle(e);if(cs.textAlign!=='justify')return false;
-const lim=parseFloat(cs.fontSize)*.6,w=document.createTreeWalker(e,4);let n;
+const lim=parseFloat(cs.fontSize)*(innerWidth<=760?1.4:.6),w=document.createTreeWalker(e,4);let n;
 while(n=w.nextNode()){const t=n.textContent;for(let i=t.indexOf(' ');i>=0;i=t.indexOf(' ',i+1)){r.setStart(n,i);r.setEnd(n,i+1);if(r.getBoundingClientRect().width>lim)return true}}
 return false}).forEach(e=>e.classList.add('nj'));
 };
