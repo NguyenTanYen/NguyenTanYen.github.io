@@ -22,7 +22,8 @@ h2::before{content:"> ";color:var(--mark)}
 .term{background:#0e1320;color:#e8ecf6;border-radius:10px;font:.86rem/1.8 var(--disp);margin-top:22px;overflow-wrap:anywhere;border:1px solid #2a344d}
 .term i{display:block;font-style:normal;color:#9ca7c0;border-bottom:1px solid #2a344d;padding:6px 14px}
 .term div{padding:10px 14px}.term b{color:#7aa7ff;font-weight:400}.term em{color:#8fd6a0;font-style:normal}
-</style></head><body>
+</style><script>window.API_URL='https://script.google.com/macros/s/AKfycbxdnIFtRP20ItV2QG4Vef4XAizfEzforBorhbqxTeAZRqhkMR0aVUxzCdd-nw8ofuubkg/exec'</script>
+</head><body>
 
 <style>
 nav{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding-top:20px}
@@ -199,7 +200,7 @@ html[lang=vi] .en,html:not([lang=vi]) .vi{display:none}
 (()=>{const F=document.getElementById('job'),$=i=>document.getElementById(i),vi=()=>document.documentElement.lang==='vi';
 const text=()=>[(vi()?'Họ tên: ':'Name: ')+$('jn').value,'Email: '+$('jc').value,(vi()?'SĐT / Zalo: ':'Phone / Zalo: ')+$('jp').value,(vi()?'Loại việc: ':'Type: ')+$('jt').value,(vi()?'Ngân sách, thời hạn: ':'Budget, deadline: ')+$('jb').value,'',$('jd').value].join('\n');
 // Dán URL web app (kết thúc bằng /exec) vào API để lưu yêu cầu và báo mail
-const API='',B=F.querySelector('[type=submit]');
+const API=window.API_URL||'',B=F.querySelector('[type=submit]');
 if(API)B.innerHTML='<span class="en">Send request</span><span class="vi">Gửi yêu cầu</span>';
 const gmail=()=>{window.open('https://mail.google.com/mail/?view=cm&fs=1&to=tanyen.909@gmail.com&su='+encodeURIComponent('[Job] '+$('jt').value+' - '+$('jn').value)+'&body='+encodeURIComponent(text()),'_blank','noopener');
 $('js').textContent=vi()?'Gmail đã mở ở tab mới. Bạn bấm Gửi trong đó thì mình mới nhận được.':'Gmail opened in a new tab. Press Send there so it reaches me.'};
@@ -221,6 +222,7 @@ $('jz').onclick=async()=>{if(!F.reportValidity())return;try{await navigator.clip
 <li><a class="btn" href="https://www.instagram.com/_nguyentanyen.nty_">Instagram</a><span>_nguyentanyen.nty_</span></li>
 </ul>
 <p>I am looking for an IT internship in back end, web, data, database or system analysis work.</p>
+<p class="note"><span class="en">This site keeps an anonymous visit log (no name, email or IP).</span><span class="vi">Trang có ghi lượt truy cập ẩn danh (không lưu tên, email, IP).</span></p>
 </footer></section>
 <script>
 (()=>{const V={
@@ -252,7 +254,7 @@ const th=x=>{m=x;R.dataset.theme=x;t.textContent=x==='dark'?'☀':'☾';t.setAtt
 t.onclick=()=>{th(m==='dark'?'light':'dark');try{localStorage.setItem('theme',m)}catch(e){}};th(m)})();
 </script>
 <style>
-.hero p,.proj li,.grid p,#education .wrap>p,.tl small{text-align:justify;text-wrap:pretty}
+.hero p,.proj li,.grid p,#education .wrap>p,.tl small{text-align:left;text-wrap:pretty}
 .hero{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:56px}
 .hero .term,.hero p{max-width:600px}
 .hero .btns{display:grid;grid-template-columns:repeat(4,1fr);max-width:600px}
@@ -390,4 +392,15 @@ h2{font-size:1.55rem}section{padding:36px 0}.hero{padding-top:32px;padding-botto
 .hero p,.proj li,.grid p{text-align:left}#job .acts button{flex:1 1 100%;min-height:46px}
 }</style>
 <style id="eq">@supports(grid-template-rows:subgrid){.acts3 .act{display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:0;align-content:start}.acts3 .act>*{align-self:start}}</style>
+<script id="vs">(function(){
+var U=window.API_URL;if(!U)return;
+function send(){try{
+if(/[?&]me=1/.test(location.search))localStorage.setItem('noTrack','1');
+if(localStorage.getItem('noTrack')||navigator.doNotTrack==='1')return;
+var page=location.hash==='#hire'?'hire':'home';if(sessionStorage.getItem('v_'+page))return;sessionStorage.setItem('v_'+page,'1');
+var vid=localStorage.getItem('vid');if(!vid){vid=Math.random().toString(36).slice(2,12);localStorage.setItem('vid',vid)}
+var ref='';try{var h=new URL(document.referrer).hostname;if(h!==location.hostname)ref=h}catch(e){}
+fetch(U,{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({kind:'visit',vid:vid,page:page,ref:ref,device:matchMedia('(max-width:760px)').matches?'Điện thoại':'Máy tính',lang:navigator.language})}).catch(function(){})
+}catch(e){}}
+send();addEventListener('hashchange',send)})()</script>
 </body></html>
