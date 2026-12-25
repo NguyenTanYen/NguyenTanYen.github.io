@@ -129,4 +129,36 @@ h1{font-size:clamp(2.1rem,4.6vw,3.2rem);font-weight:700;letter-spacing:-.03em}
 <div class="btns"><a class="btn main" href="https://zalo.me/0382217010">Chat on Zalo</a><a class="btn" href="tel:+84382217010">Call</a><a class="btn" href="https://www.facebook.com/nguyentanyen.nty">Facebook</a><a class="btn" href="https://www.instagram.com/_nguyentanyen.nty_">Instagram</a></div>
 <p>I am looking for a Data Analyst internship where I can build and evaluate data-driven tools.</p>
 </footer></section>
+<script>
+(()=>{const V={
+'nav div a':['Dự án','Kỹ năng','Học vấn','Liên hệ'],
+'.role':['Ứng viên thực tập Data Analyst · TP. Hồ Chí Minh'],
+'.hero p':['Sinh viên năm 4 ngành Công nghệ thông tin, chuyên ngành Hệ thống thông tin tại HCM-UTE, dự kiến tốt nghiệp 08/2027. Tôi dùng Python và SQL để chuẩn bị dữ liệu, kiểm tra chất lượng, giải thích các kết quả bất thường, kèm kiểm thử tự động và tài liệu rõ ràng.'],
+'.hero .btn':['Xem dự án','GitHub','Kaggle','Liên hệ'],
+'h2':['Dự án','Kỹ năng','Học vấn và hoạt động','Liên hệ'],
+'.proj h3':['Hệ thống đánh giá chuẩn đầu ra','Phân tích thị trường việc làm IT trên Hadoop','Kho dữ liệu Formula 1','Giải bài toán 8-Puzzle'],
+'.proj .meta p':['Đóng góp chính, nhóm 2 người<br>09–11/2026','Data Analyst','BI Developer','03–05/2025'],
+'.proj .meta a':['Xem trên GitHub','Xem trên GitHub','Xem trên GitHub','Xem trên GitHub','Xem demo'],
+'.proj li':['Xây dựng backend FastAPI với 183 REST endpoint trên MySQL (58 bảng, 10 view) và cầu nối chỉ đọc để đồng bộ bài quiz đã chấm từ Moodle.','Viết bộ phân tích bằng Pandas tính độ khó, độ phân biệt câu hỏi và mức đạt chuẩn đầu ra, kèm khoảng tin cậy Wilson 95%.','Kiểm chứng dữ liệu bằng hơn 320 test pytest và kiểm thử E2E trên Moodle 4.5 thật: khớp 760/760 câu trả lời.','Làm sạch và phân tích 2.064 tin tuyển dụng IT, khai phá 44 luật kết hợp kỹ năng.','So sánh các mô hình dự đoán lương. Linear Regression tốt nhất (R² = 0,71, RMSE khoảng 7,6 triệu VND), hơn Random Forest và GBT.','Thiết kế star schema theo Kimball gồm 6 dimension và 5 fact table, khoảng 590K bản ghi vòng đua.','Xây dựng pipeline SSIS chạy lại được và truy vấn cube SSAS bằng MDX.','Cài đặt hơn 20 thuật toán tìm kiếm, CSP và Q-Learning, so sánh trên giao diện đồ họa.'],
+'.grid h3':['Python','SQL và dữ liệu','Đánh giá mô hình','Công cụ và ngoại ngữ'],
+'.grid p':['Pandas, FastAPI, SQLAlchemy, pytest, PyTorch, gỡ lỗi, module tái sử dụng','MySQL, SQL Server (T-SQL), kiểm tra dữ liệu, ETL với SSIS, star schema, OLAP (SSAS, MDX), Hadoop','Chia train/test, precision, recall, F1, ROC-AUC, RMSE, MAE, R², Linear Regression, Random Forest, GBT','Git, GitHub, Power BI, Excel, Ubuntu. Tiếng Anh VSTEP bậc 3 (B1), đọc được tài liệu kỹ thuật'],
+'#education h3':['Trường Đại học Công nghệ Kỹ thuật TP. Hồ Chí Minh (HCM-UTE)'],
+'#education .wrap>p':['Công nghệ thông tin, chuyên ngành Hệ thống thông tin · GPA 3.2/4.0 · 09/2023 – 08/2027 (dự kiến)<br>Học bổng VGSP (Quỹ Thiện Chí), 2025–2026. Học bổng khuyến khích học tập, học kỳ 2, 2025–2026.'],
+'.tl li':['<a href="https://www.facebook.com/MediaandEventCenterUTE">Cộng tác viên truyền thông, MECUTE</a><small>Đoàn Thanh niên HCM-UTE, 2023 – nay</small>','Gia sư Toán tự do<small>Đánh giá trình độ và xây dựng lộ trình học riêng cho học sinh, 2024 – nay</small>','Tình nguyện viên đội truyền thông<small>Xuân tình nguyện, Mùa hè xanh, Tiếp sức mùa thi, 2023 – 2026</small>'],
+'footer>p':['Điện thoại và Zalo: <a href="tel:+84382217010">(+84) 382 217 010</a>','Tôi đang tìm vị trí thực tập Data Analyst, nơi tôi có thể xây dựng và đánh giá các công cụ dựa trên dữ liệu.'],
+'#contact .btn':['Nhắn Zalo','Gọi điện','Facebook','Instagram']};
+const all=Object.entries(V).flatMap(([q,v])=>[...document.querySelectorAll(q)].map((e,i)=>[e,e.innerHTML,v[i]]));
+const b=document.createElement('button');
+b.type='button';b.style.cssText='font:700 .85rem var(--disp);border:1.5px solid var(--accent);background:none;color:var(--accent);border-radius:6px;padding:2px 10px;cursor:pointer';
+document.querySelector('nav div').append(b);
+let l;try{l=localStorage.getItem('lang')}catch(e){}
+l=l||(navigator.language.startsWith('vi')?'vi':'en');
+const set=x=>{l=x;all.forEach(([e,en,vi])=>{if(vi)e.innerHTML=x==='vi'?vi:en});document.documentElement.lang=x;b.textContent=x==='vi'?'English':'Tiếng Việt';try{localStorage.setItem('lang',x)}catch(e){}};
+b.onclick=()=>set(l==='vi'?'en':'vi');set(l)
+const t=b.cloneNode(),R=document.documentElement;document.querySelector('nav div').append(t);
+let m;try{m=localStorage.getItem('theme')}catch(e){}
+m=m||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+const th=x=>{m=x;R.dataset.theme=x;t.textContent=x==='dark'?'☀':'☾';t.setAttribute('aria-label',x==='dark'?'Light mode':'Dark mode')};
+t.onclick=()=>{th(m==='dark'?'light':'dark');try{localStorage.setItem('theme',m)}catch(e){}};th(m)})();
+</script>
 </body></html>
