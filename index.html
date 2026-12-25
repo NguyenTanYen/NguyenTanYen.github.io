@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nguyen Tan Yen portfolio</title>
-<meta name="claude:search" content="Personal portfolio of Nguyen Tan Yen, an Information Systems student looking for a Data Analyst internship. Shows projects, skills, education and contact links. A single scrolling resume-style website.">
+<meta name="claude:search" content="Personal portfolio of Nguyen Tan Yen, an Information Systems student looking for an IT internship. Shows projects, skills, education and contact links. A single scrolling resume-style website.">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* layout: hero (text + portrait), stat strip, project rows, skills grid, timeline, contact */
@@ -39,17 +39,19 @@ h1{font-size:clamp(2.1rem,4.6vw,3.2rem);font-weight:700;letter-spacing:-.03em}
 .stats div{background:var(--card);padding:18px}.stats b{display:block;font:700 1.6rem var(--disp);font-variant-numeric:tabular-nums}.stats span{color:var(--mute);font-size:.85rem;display:block;line-height:1.45}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
 </style>
+<div class="topbar"><nav class="wrap"><b>&lt;TanYen /&gt;</b><div><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a><a href="#hire"><span class="en">Work with me</span><span class="vi">Hợp tác</span></a></div></nav></div>
 <header class="wrap">
-<nav><b>&lt;TanYen /&gt;</b><div><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a><a href="#hire"><span class="en">Work with me</span><span class="vi">Hợp tác</span></a></div></nav>
 <div class="hero">
 <div>
+<div class="pill"><span class="en">Open to IT internships</span><span class="vi">Đang tìm thực tập CNTT</span></div>
 <h1>Nguyen Tan Yen</h1>
-<div class="role">Data Analyst Intern candidate · Ho Chi Minh City</div>
-<p>Fourth-year Information Systems student at HCM-UTE, graduating 08/2027. I write Python and SQL to prepare data, check its quality and explain unexpected results, and I back my work with automated tests and clear documentation.</p>
-<div class="term"><i>● ● ● &nbsp;whoami.py</i><div><b>role</b> = <em>"Data Analyst Intern"</em><br><b>stack</b> = [<em>"Python"</em>, <em>"SQL"</em>, <em>"Power BI"</em>]<br><b>available</b> = <em>"now, 3 days/week on-site"</em></div></div>
+<div class="role">IT Intern candidate · Ho Chi Minh City</div>
+<p>Fourth-year Information Systems student at HCM-UTE, graduating 08/2027. I build web back ends, design databases and data warehouses, analyse data and experiment with AI algorithms, and I back my work with automated tests and clear documentation.</p>
+<div class="chips"><span>Backend / Web</span><span>Data / BI</span><span>Database</span><span><span class="en">System analysis</span><span class="vi">Phân tích hệ thống</span></span><span>AI / ML</span></div>
+<div class="term"><i>● ● ● &nbsp;~/whoami.py</i><div><b>role</b> = <span class="en"><em>"IT Intern"</em></span><span class="vi"><em>"Thực tập sinh CNTT"</em></span><br><b>focus</b> = [<em>"backend"</em>, <em>"data"</em>, <em>"database"</em>, <em>"analysis"</em>]<br><b>stack</b> = [<em>"Python"</em>, <em>"SQL"</em>, <em>"FastAPI"</em>, <em>"Power BI"</em>]<br><b>available</b> = <span class="en"><em>"now, 3 days/week on-site"</em></span><span class="vi"><em>"đi làm ngay, 3 ngày/tuần"</em></span></div></div>
 <div class="btns"><a class="btn main" href="#projects">View projects</a><a class="btn" href="https://github.com/NguyenTanYen">GitHub</a><a class="btn" href="https://kaggle.com/nguyentanyen">Kaggle</a><a class="btn" href="#contact">Contact me</a></div>
 </div>
-<img src="avatar.jpg" alt="Nguyen Tan Yen smiling, seated in a conference hall" width="720" height="900">
+<div class="win"><i>● ● ● &nbsp;tanyen.jpg</i><img src="avatar.jpg" alt="Nguyen Tan Yen smiling, seated in a conference hall" width="720" height="900"></div>
 </div>
 </header>
 
@@ -68,7 +70,7 @@ h1{font-size:clamp(2.1rem,4.6vw,3.2rem);font-weight:700;letter-spacing:-.03em}
 <li>Built a FastAPI backend with 183 REST endpoints on MySQL (58 tables, 10 views), plus a read-only bridge that syncs graded quiz attempts from Moodle.</li>
 <li>Wrote a Pandas engine for item difficulty, discrimination and learning-outcome attainment, reporting 95% Wilson intervals to show uncertainty.</li>
 <li>Verified data with more than 320 pytest tests and E2E tests on a real Moodle 4.5 site: 760 of 760 synced answers matched.</li></ul>
-<div class="tags"><span>Python</span><span>FastAPI</span><span>MySQL</span><span>Pandas</span><span>pytest</span></div></div>
+<div class="tags"><span>Python</span><span>FastAPI</span><span>MySQL</span><span>Pandas</span><span>pytest</span><span>React</span><span>Docker</span></div></div>
 </article>
 <article class="proj">
 <div class="meta"><h3>IT Job Market Analysis on Hadoop</h3><p>Data Analyst</p><a href="https://github.com/NguyenTanYen/BigData">View on GitHub</a></div>
@@ -102,6 +104,8 @@ h1{font-size:clamp(2.1rem,4.6vw,3.2rem);font-weight:700;letter-spacing:-.03em}
 <div><h3>SQL and data</h3><p>MySQL, SQL Server (T-SQL), data validation, ETL with SSIS, star schema, OLAP (SSAS, MDX), Hadoop</p></div>
 <div><h3>Model evaluation</h3><p>Train/test split, precision, recall, F1, ROC-AUC, RMSE, MAE, R², Linear Regression, Random Forest, GBT</p></div>
 <div><h3>Tools and language</h3><p>Git, GitHub, Power BI, Excel, Ubuntu. English VSTEP Level 3 (B1), comfortable reading technical documents</p></div>
+<div><h3>Web and deployment</h3><p>REST API, FastAPI; React and Docker Compose in the outcome assessment project</p></div>
+<div><h3>System analysis and design</h3><p>Use case, activity and sequence diagrams, ERD, architecture diagrams</p></div>
 </div>
 </div></section>
 
@@ -177,25 +181,25 @@ $('jz').onclick=async()=>{if(!F.reportValidity())return;try{await navigator.clip
 <li><a class="btn" href="https://www.facebook.com/nguyentanyen.nty">Facebook</a><span>nguyentanyen.nty</span></li>
 <li><a class="btn" href="https://www.instagram.com/_nguyentanyen.nty_">Instagram</a><span>_nguyentanyen.nty_</span></li>
 </ul>
-<p>I am looking for a Data Analyst internship where I can build and evaluate data-driven tools.</p>
+<p>I am looking for an IT internship in back end, web, data, database or system analysis work.</p>
 </footer></section>
 <script>
 (()=>{const V={
 'nav div a':['Dự án','Kỹ năng','Học vấn','Liên hệ'],
-'.role':['Ứng viên thực tập Data Analyst · TP. Hồ Chí Minh'],
-'.hero p':['Sinh viên năm 4 ngành Công nghệ thông tin, chuyên ngành Hệ thống thông tin tại HCM-UTE, dự kiến tốt nghiệp 08/2027. Tôi dùng Python và SQL để chuẩn bị dữ liệu, kiểm tra chất lượng, giải thích các kết quả bất thường, kèm kiểm thử tự động và tài liệu rõ ràng.'],
+'.role':['Ứng viên thực tập CNTT · TP. Hồ Chí Minh'],
+'.hero p':['Sinh viên năm 4 ngành Công nghệ thông tin, chuyên ngành Hệ thống thông tin tại HCM-UTE, dự kiến tốt nghiệp 08/2027. Tôi làm backend web, thiết kế cơ sở dữ liệu và kho dữ liệu, phân tích dữ liệu, thử nghiệm thuật toán AI, kèm kiểm thử tự động và tài liệu rõ ràng.'],
 '.hero .btn':['Xem dự án','GitHub','Kaggle','Liên hệ'],
 'h2':['Dự án','Kỹ năng','Học vấn và hoạt động','','Liên hệ'],
 '.proj h3':['Hệ thống đánh giá chuẩn đầu ra','Phân tích thị trường việc làm IT trên Hadoop','Kho dữ liệu Formula 1','Giải bài toán 8-Puzzle'],
 '.proj .meta p':['Đóng góp chính, nhóm 2 người<br>09–11/2026','Data Analyst','BI Developer','03–05/2025'],
 '.proj .meta a':['Xem trên GitHub','Xem trên GitHub','Xem trên GitHub','Xem trên GitHub','Xem demo'],
 '.proj li':['Xây dựng backend FastAPI với 183 REST endpoint trên MySQL (58 bảng, 10 view) và cầu nối chỉ đọc để đồng bộ bài quiz đã chấm từ Moodle.','Viết bộ phân tích bằng Pandas tính độ khó, độ phân biệt câu hỏi và mức đạt chuẩn đầu ra, kèm khoảng tin cậy Wilson 95%.','Kiểm chứng dữ liệu bằng hơn 320 test pytest và kiểm thử E2E trên Moodle 4.5 thật: khớp 760/760 câu trả lời.','Làm sạch và phân tích 2.064 tin tuyển dụng IT, khai phá 44 luật kết hợp kỹ năng.','So sánh các mô hình dự đoán lương. Linear Regression tốt nhất (R² = 0,71, RMSE khoảng 7,6 triệu VND), hơn Random Forest và GBT.','Thiết kế star schema theo Kimball gồm 6 dimension và 5 fact table, khoảng 590K bản ghi vòng đua.','Xây dựng pipeline SSIS chạy lại được và truy vấn cube SSAS bằng MDX.','Cài đặt hơn 20 thuật toán tìm kiếm, CSP và Q-Learning, so sánh trên giao diện đồ họa.'],
-'.grid h3':['Python','SQL và dữ liệu','Đánh giá mô hình','Công cụ và ngoại ngữ'],
-'.grid p':['Pandas, FastAPI, SQLAlchemy, pytest, PyTorch, gỡ lỗi, module tái sử dụng','MySQL, SQL Server (T-SQL), kiểm tra dữ liệu, ETL với SSIS, star schema, OLAP (SSAS, MDX), Hadoop','Chia train/test, precision, recall, F1, ROC-AUC, RMSE, MAE, R², Linear Regression, Random Forest, GBT','Git, GitHub, Power BI, Excel, Ubuntu. Tiếng Anh VSTEP bậc 3 (B1), đọc được tài liệu kỹ thuật'],
+'.grid h3':['Python','SQL và dữ liệu','Đánh giá mô hình','Công cụ và ngoại ngữ','Web và triển khai','Phân tích thiết kế hệ thống'],
+'.grid p':['Pandas, FastAPI, SQLAlchemy, pytest, PyTorch, gỡ lỗi, module tái sử dụng','MySQL, SQL Server (T-SQL), kiểm tra dữ liệu, ETL với SSIS, star schema, OLAP (SSAS, MDX), Hadoop','Chia train/test, precision, recall, F1, ROC-AUC, RMSE, MAE, R², Linear Regression, Random Forest, GBT','Git, GitHub, Power BI, Excel, Ubuntu. Tiếng Anh VSTEP bậc 3 (B1), đọc được tài liệu kỹ thuật','REST API, FastAPI; React và Docker Compose trong đồ án đánh giá chuẩn đầu ra','Sơ đồ Use Case, Activity, Sequence, ERD, kiến trúc hệ thống'],
 '#education h3':['Trường Đại học Công nghệ Kỹ thuật TP. Hồ Chí Minh (HCM-UTE)'],
 '#education .wrap>p':['Công nghệ thông tin, chuyên ngành Hệ thống thông tin · GPA 3.2/4.0 · 09/2023 – 08/2027 (dự kiến)<br>Học bổng VGSP (Quỹ Thiện Chí), 2025–2026. Học bổng khuyến khích học tập, học kỳ 2, 2025–2026.'],
 '.tl li':['<a href="https://www.facebook.com/MediaandEventCenterUTE">Cộng tác viên truyền thông, MECUTE</a><small>Đoàn Thanh niên HCM-UTE, 2023 – nay</small>','Gia sư Toán tự do<small>Đánh giá trình độ và xây dựng lộ trình học riêng cho học sinh, 2024 – nay</small>','Tình nguyện viên đội truyền thông<small>Xuân tình nguyện, Mùa hè xanh, Tiếp sức mùa thi, 2023 – 2026</small>'],
-'footer>p':['Tôi đang tìm vị trí thực tập Data Analyst, nơi tôi có thể xây dựng và đánh giá các công cụ dựa trên dữ liệu.'],
+'footer>p':['Tôi đang tìm vị trí thực tập CNTT: backend, web, dữ liệu, cơ sở dữ liệu hoặc phân tích hệ thống.'],
 '#contact .btn':['Gmail','Zalo','Gọi điện','Facebook','Instagram']};
 const all=Object.entries(V).flatMap(([q,v])=>[...document.querySelectorAll(q)].map((e,i)=>[e,e.innerHTML,v[i]]));
 const b=document.createElement('button');
@@ -207,7 +211,7 @@ const set=x=>{l=x;all.forEach(([e,en,vi])=>{if(vi)e.innerHTML=x==='vi'?vi:en});d
 b.onclick=()=>set(l==='vi'?'en':'vi');set(l)
 const t=b.cloneNode(),R=document.documentElement;document.querySelector('nav div').append(t);
 let m;try{m=localStorage.getItem('theme')}catch(e){}
-m=m||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+m=m||'dark';
 const th=x=>{m=x;R.dataset.theme=x;t.textContent=x==='dark'?'☀':'☾';t.setAttribute('aria-label',x==='dark'?'Light mode':'Dark mode')};
 t.onclick=()=>{th(m==='dark'?'light':'dark');try{localStorage.setItem('theme',m)}catch(e){}};th(m)})();
 </script>
@@ -238,7 +242,6 @@ nav,nav div{align-items:center}
 <script>
 (()=>{const q=s=>[...document.querySelectorAll(s)];
 const L=[[q('#jt option'),['Website / API','Data analysis','Database / Data warehouse','Other'],['Website / API','Phân tích dữ liệu','Cơ sở dữ liệu / Kho dữ liệu','Khác']],
-[q('.term em'),['"Data Analyst Intern"','"Python"','"SQL"','"Power BI"','"now, 3 days/week on-site"'],['"Thực tập Data Analyst"','"Python"','"SQL"','"Power BI"','"đi làm ngay, 3 ngày/tuần"']],
 [q('.tags span').filter(e=>e.textContent==='Search algorithms'),['Search algorithms'],['Thuật toán tìm kiếm']]];
 const run=()=>{const v=document.documentElement.lang==='vi';L.forEach(([els,en,vi])=>els.forEach((e,i)=>e.textContent=(v?vi:en)[i]));document.getElementById('js').textContent=''};
 new MutationObserver(run).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});run()})();
@@ -263,4 +266,31 @@ a.shot img{display:block;width:100%;margin-top:-4.2%}
 <script>
 (()=>{const go=()=>{const on=location.hash==='#hire';document.body.classList.toggle('page-hire',on);if(on||location.hash==='#top')scrollTo(0,0);else if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView()};addEventListener('hashchange',go);go()})();
 </script>
+<style>
+:root[data-theme="light"]{--bg:#f6f8fa;--card:#fff;--ink:#0f172a;--mute:#52607a;--line:#d8dee9;--accent:#0f766e;--mark:#7c3aed}
+:root[data-theme="dark"]{--bg:#0a0e16;--card:#111826;--ink:#e6edf7;--mute:#95a3bb;--line:#22304a;--accent:#5eead4;--mark:#b69cff}
+html{scroll-padding-top:72px}
+body{background-image:radial-gradient(900px 420px at 80% -60px,color-mix(in srgb,var(--mark) 16%,transparent),transparent),linear-gradient(color-mix(in srgb,var(--line) 40%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--line) 40%,transparent) 1px,transparent 1px);background-size:100% 100%,40px 40px,40px 40px}
+.topbar{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar nav{padding-top:12px;padding-bottom:12px;font:.86rem var(--disp)}nav b{color:var(--accent);font-size:1rem}nav a:hover{color:var(--accent)}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:4px 14px;font:.8rem var(--disp);margin-bottom:16px}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:#22c55e}
+.role::after{content:"_";animation:blink 1.1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.role::after{animation:none}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.chips>span{font:.78rem var(--disp);border:1px solid var(--line);border-radius:6px;padding:3px 10px;background:var(--card)}
+.win{width:100%;max-width:360px;justify-self:center;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 24px 60px -24px color-mix(in srgb,var(--mark) 55%,transparent)}
+.win i{display:block;font:normal .78rem var(--disp);color:var(--mute);padding:8px 14px;border-bottom:1px solid var(--line)}
+.hero .win img{border-radius:0;box-shadow:none;max-width:none}
+.term{box-shadow:0 18px 40px -28px #000}
+h2::before{content:"// ";color:var(--mark)}
+section h2{display:flex;align-items:center;gap:.4em}section h2::after{content:"";flex:1;height:1px;background:var(--line);margin-left:12px}
+section{border-top:0;padding:44px 0}
+#projects .wrap{counter-reset:p}
+.proj .meta::before{counter-increment:p;content:"0" counter(p);display:block;font:700 .85rem var(--disp);color:var(--mark);margin-bottom:8px}
+.proj,.grid>div,.ct li,.show figure,.svc>div{transition:border-color .2s,transform .2s}
+.proj:hover,.grid>div:hover,.show figure:hover{border-color:var(--accent);transform:translateY(-3px)}
+.tags span{font-family:var(--disp);color:var(--accent)}
+.btn{font:700 .86rem var(--disp);white-space:nowrap;padding:10px 6px}
+@media(max-width:760px){.topbar{position:static}}
+</style>
 </body></html>
