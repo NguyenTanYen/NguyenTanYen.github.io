@@ -25,8 +25,9 @@ h2::before{content:"> ";color:var(--mark)}
 </style><script>window.API_URL='https://script.google.com/macros/s/AKfycbxdnIFtRP20ItV2QG4Vef4XAizfEzforBorhbqxTeAZRqhkMR0aVUxzCdd-nw8ofuubkg/exec'</script>
 <style id="al">
 .tags span span,.chips span span{background:none;border:0;padding:0;margin:0;font:inherit;color:inherit}
-html:not([data-align="left"]) :is(p,li,dd,figcaption){text-align:justify;text-justify:inter-word}
-html:not([data-align="left"]) #hire :is(.hb p,.svc p,figcaption){text-align-last:center}
+html:not([data-align="left"]) :is(p,li,dd){text-align:justify;text-justify:inter-word}
+html:not([data-align="left"]) :is(p,li,dd).nj{text-align:start;text-wrap:pretty}
+html:not([data-align="left"]) #hire :is(.hb p,.svc p){text-align:center;text-wrap:balance}
 html:not([data-align="left"]) .hero .chips{display:flex;flex-wrap:wrap}
 html:not([data-align="left"]) .hero .chips>*{flex:1 1 auto;text-align:center}
 </style>
@@ -556,4 +557,22 @@ try{if(s===old)return;if(s){localStorage.setItem(KEY,s);apply(d.content)}else{lo
 #hire .hb .lead{max-width:640px!important;margin:0 auto}
 #hire .hb h2{width:100%;justify-content:center}
 </style>
+<script id="fit">
+/* Đoạn ngắn hoặc ô hẹp mà căn đều làm giãn chữ thì bỏ căn đều cho đoạn đó */
+(()=>{
+const run=()=>{
+const els=[...document.querySelectorAll('p,li,dd')];els.forEach(e=>e.classList.remove('nj'));
+const r=document.createRange();
+els.filter(e=>{if(!e.offsetParent)return false;const cs=getComputedStyle(e);if(cs.textAlign!=='justify')return false;
+const lim=parseFloat(cs.fontSize)*.6,w=document.createTreeWalker(e,4);let n;
+while(n=w.nextNode()){const t=n.textContent;for(let i=t.indexOf(' ');i>=0;i=t.indexOf(' ',i+1)){r.setStart(n,i);r.setEnd(n,i+1);if(r.getBoundingClientRect().width>lim)return true}}
+return false}).forEach(e=>e.classList.add('nj'));
+};
+let t;const later=()=>{clearTimeout(t);t=setTimeout(run,80)};
+['resize','hashchange','load'].forEach(n=>addEventListener(n,later));
+if(document.fonts)document.fonts.ready.then(later);
+new MutationObserver(later).observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['lang','data-align','hidden','style']});
+later();
+})();
+</script>
 </body></html>
