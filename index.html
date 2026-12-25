@@ -455,14 +455,21 @@ var g=document.querySelector('#hire .show');if(g){var p=document.createElement('
 @media(max-width:760px){#contact .ct{grid-template-columns:minmax(0,1fr)}#contact .ct li,#contact .ct li:nth-child(n+4){grid-column:auto}#projects .proj{padding:20px}}
 </style>
 <style id="g2">
-@media(min-width:861px){
-#projects .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
+@media(min-width:1000px){
+#projects .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:18px}
 #projects .wrap>h2{grid-column:1/-1}
-#projects .proj{grid-row:span 2;grid-template-rows:subgrid;row-gap:16px;margin:0 0 20px;padding:24px}
-#projects .proj>div:last-child{display:flex;flex-direction:column;min-width:0}
-#projects .proj .tags{margin-top:auto;padding-top:14px}
-#projects .proj .meta{align-content:flex-start}
-#projects .proj li{text-align:justify;text-wrap:wrap}
+#projects .proj{margin:0 0 18px;padding:24px;min-width:0}
+#projects .proj:nth-of-type(1){grid-column:1/-1}
+#projects .proj:nth-of-type(1) ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:0;list-style:none}
+#projects .proj:nth-of-type(1) li{margin:0;padding:16px 18px;border-radius:12px;background:rgba(255,255,255,.11)}
+#projects .proj:nth-of-type(1) .meta{border-bottom:0;padding-bottom:0}
+#projects .proj:nth-of-type(1) .tags{margin-top:18px}
+#projects .proj:nth-of-type(n+2){grid-row:span 2;grid-template-rows:subgrid;row-gap:16px}
+#projects .proj:nth-of-type(n+2) .meta{align-content:flex-start}
+#projects .proj:nth-of-type(n+2) .meta p{flex:0 0 100%}
+#projects .proj:nth-of-type(n+2)>div:last-child{display:flex;flex-direction:column;min-width:0}
+#projects .proj:nth-of-type(n+2) .tags{margin-top:auto;padding-top:16px}
+#projects .proj li{font-size:.95rem}
 }
 </style>
 </body></html>
