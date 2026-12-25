@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nguyen Tan Yen portfolio</title>
+<meta name="claude:search" content="Personal portfolio of Nguyen Tan Yen, an Information Systems student looking for a Data Analyst internship. Shows projects, skills, education and contact links. A single scrolling resume-style website.">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* layout: hero (text + portrait), stat strip, project rows, skills grid, timeline, contact */
+:root{--bg:#f4f6fa;--card:#fff;--ink:#141b2d;--mute:#566078;--line:#d9dfeb;--accent:#1553c7;--mark:#a3243b;--disp:'JetBrains Mono',ui-monospace,monospace;--body:'Be Vietnam Pro',system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1320;--card:#161d2f;--ink:#e8ecf6;--mute:#9ca7c0;--line:#2a344d;--accent:#7aa7ff;--mark:#f0829a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1320;--card:#161d2f;--ink:#e8ecf6;--mute:#9ca7c0;--line:#2a344d;--accent:#7aa7ff;--mark:#f0829a;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--body)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--disp);line-height:1.2;text-wrap:balance;margin:0}
+h2{font-size:1.7rem;margin-bottom:24px}h3{font-size:1.15rem}
+a{color:var(--accent)}a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:22px 22px}
+h2::before{content:"> ";color:var(--mark)}
+.term{background:#0e1320;color:#e8ecf6;border-radius:10px;font:.86rem/1.8 var(--disp);margin-top:22px;overflow-wrap:anywhere;border:1px solid #2a344d}
+.term i{display:block;font-style:normal;color:#9ca7c0;border-bottom:1px solid #2a344d;padding:6px 14px}
+.term div{padding:10px 14px}.term b{color:#7aa7ff;font-weight:400}.term em{color:#8fd6a0;font-style:normal}
+</style></head><body>
+
+<style>
+nav{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding-top:20px}
+nav b{font-family:var(--disp)}nav div{display:flex;gap:18px;flex-wrap:wrap}nav a{text-decoration:none;color:var(--mute)}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:center;padding-top:48px;padding-bottom:48px}
+h1{font-size:clamp(2.1rem,4.6vw,3.2rem);font-weight:700;letter-spacing:-.03em}
+.role{color:var(--accent);font-weight:700;font-size:1.2rem;margin:12px 0}
+.hero p{max-width:58ch}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{padding:10px 20px;border-radius:8px;border:1.5px solid var(--accent);text-decoration:none;font-weight:500}
+.btn.main{background:var(--accent);color:var(--bg)}
+.hero img{width:100%;height:auto;max-width:360px;justify-self:center;border-radius:16px;box-shadow:14px 14px 0 var(--accent);display:block}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:56px}
+.stats div{background:var(--card);padding:18px}.stats b{display:block;font:700 1.6rem var(--disp);font-variant-numeric:tabular-nums}.stats span{color:var(--mute);font-size:.85rem;display:block;line-height:1.45}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+</style>
+<header class="wrap">
+<nav><b>&lt;TanYen /&gt;</b><div><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></div></nav>
+<div class="hero">
+<div>
+<h1>Nguyen Tan Yen</h1>
+<div class="role">Data Analyst Intern candidate · Ho Chi Minh City</div>
+<p>Fourth-year Information Systems student at HCM-UTE, graduating 08/2027. I write Python and SQL to prepare data, check its quality and explain unexpected results, and I back my work with automated tests and clear documentation.</p>
+<div class="term"><i>● ● ● &nbsp;whoami.py</i><div><b>role</b> = <em>"Data Analyst Intern"</em><br><b>stack</b> = [<em>"Python"</em>, <em>"SQL"</em>, <em>"Power BI"</em>]<br><b>available</b> = <em>"now, 3 days/week on-site"</em></div></div>
+<div class="btns"><a class="btn main" href="#projects">View projects</a><a class="btn" href="https://github.com/NguyenTanYen">GitHub</a><a class="btn" href="https://kaggle.com/nguyentanyen">Kaggle</a><a class="btn" href="#contact">Contact me</a></div>
+</div>
+<img src="avatar.jpg" alt="Nguyen Tan Yen smiling, seated in a conference hall" width="720" height="900">
+</div>
+<div class="stats">
+<div><b>760/760</b><span>synced answers matched Moodle</span></div>
+<div><b>2,064</b><span>IT job postings analysed</span></div>
+<div><b>~590K</b><span>F1 lap records modelled</span></div>
+<div><b>~300</b><span>pytest test cases</span></div>
+</div>
+</header>
+
+<style>
+.proj{display:grid;grid-template-columns:240px 1fr;gap:28px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px;margin-bottom:20px}
+.proj .meta{color:var(--mute);font-size:.9rem}.proj .meta p{margin:8px 0}
+.proj ul{margin:0;padding-left:20px}.proj li{margin-bottom:8px;max-width:66ch}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.tags span{border:1px solid var(--line);border-radius:4px;padding:1px 9px;font-size:.82rem;color:var(--mute)}
+@media(max-width:760px){.proj{grid-template-columns:1fr;gap:14px;padding:20px}}
+</style>
+<section id="projects"><div class="wrap">
+<h2>Projects</h2>
+<article class="proj">
+<div class="meta"><h3>Learning Outcome Assessment System</h3><p>Main contributor, team of 2<br>09–11/2026</p><a href="https://github.com/NguyenTanYen/TLCN">View on GitHub</a></div>
+<div><ul>
+<li>Built a FastAPI backend with 148 REST endpoints on MySQL (58 tables, 10 views), plus a read-only bridge that syncs graded quiz attempts from Moodle.</li>
+<li>Wrote a Pandas engine for item difficulty, discrimination and learning-outcome attainment, reporting 95% Wilson intervals to show uncertainty.</li>
+<li>Verified data with about 300 pytest cases and E2E tests on a real Moodle 4.5 site: 760 of 760 synced answers matched.</li></ul>
+<div class="tags"><span>Python</span><span>FastAPI</span><span>MySQL</span><span>Pandas</span><span>pytest</span></div></div>
+</article>
+<article class="proj">
+<div class="meta"><h3>IT Job Market Analysis on Hadoop</h3><p>Data Analyst</p><a href="https://github.com/NguyenTanYen/BigData">View on GitHub</a></div>
+<div><ul>
+<li>Cleaned and analysed 2,064 IT job postings and mined 44 skill association rules.</li>
+<li>Compared salary models. Linear Regression performed best (R² = 0.71, RMSE about 7.6M VND), ahead of Random Forest and GBT.</li></ul>
+<div class="tags"><span>Hadoop</span><span>HDFS</span><span>YARN</span></div></div>
+</article>
+<article class="proj">
+<div class="meta"><h3>Formula 1 Data Warehouse</h3><p>BI Developer</p><a href="https://github.com/NguyenTanYen/DWH_DACK">View on GitHub</a></div>
+<div><ul>
+<li>Designed a Kimball star schema with 6 dimensions and 5 fact tables holding about 590K lap records.</li>
+<li>Built a re-runnable SSIS pipeline and queried an SSAS cube with MDX.</li></ul>
+<div class="tags"><span>SQL Server</span><span>SSIS</span><span>SSAS</span><span>MDX</span></div></div>
+</article>
+<article class="proj">
+<div class="meta"><h3>8-Puzzle Solver</h3><p>03–05/2025</p><a href="https://github.com/NguyenTanYen/AI">View on GitHub</a><br><a href="https://www.youtube.com/watch?v=DThnyYT705Q">Watch the demo</a></div>
+<div><ul><li>Implemented more than 20 search, CSP and Q-Learning algorithms and compared them in a graphical interface.</li></ul>
+<div class="tags"><span>Search algorithms</span><span>CSP</span><span>Q-Learning</span></div></div>
+</article>
+</div></section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
+.grid h3{color:var(--accent);margin-bottom:6px}.grid p{margin:0}
+</style>
+<section id="skills"><div class="wrap">
+<h2>Skills</h2>
+<div class="grid">
+<div><h3>Python</h3><p>Pandas, FastAPI, SQLAlchemy, pytest, PyTorch, debugging, reusable modules</p></div>
+<div><h3>SQL and data</h3><p>MySQL, SQL Server (T-SQL), data validation, ETL with SSIS, star schema, OLAP (SSAS, MDX), Hadoop</p></div>
+<div><h3>Model evaluation</h3><p>Train/test split, precision, recall, F1, ROC-AUC, RMSE, MAE, R², Linear Regression, Random Forest, GBT</p></div>
+<div><h3>Tools and language</h3><p>Git, GitHub, Power BI, Excel, Ubuntu. English VSTEP Level 3 (B1), comfortable reading technical documents</p></div>
+</div>
+</div></section>
+
+<style>
+.tl{list-style:none;margin:28px 0 0;padding:0 0 0 22px;border-left:2px solid var(--line)}
+.tl li{position:relative;margin-bottom:18px}.tl li::before{content:"";position:absolute;left:-29px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--mark)}
+.tl small{display:block;color:var(--mute)}
+</style>
+<section id="education"><div class="wrap">
+<h2>Education and activities</h2>
+<h3>Ho Chi Minh City University of Technology and Engineering (HCM-UTE)</h3>
+<p>Information Technology, Information Systems major · GPA 3.2/4.0 · 09/2023 – 08/2027 (expected)<br>VGSP Scholarship (Thien Chi Fund), 2025–2026. Academic Merit Scholarship, Semester 2, 2025–2026.</p>
+<ul class="tl">
+<li><a href="https://www.facebook.com/MediaandEventCenterUTE">Media Collaborator, MECUTE</a><small>HCM-UTE Youth Union, 2023 – present</small></li>
+<li>Freelance Math Tutor<small>Assessed students' levels and built personalised study plans, 2024 – present</small></li>
+<li>Volunteer, media team<small>Spring Volunteer, Green Summer, Exam Season Support, 2023 – 2026</small></li>
+</ul>
+</div></section>
+
+<style>footer p{color:var(--mute);font-size:.9rem}footer .phone{color:var(--ink);font-size:1.1rem}footer .btns{margin-top:0}.mail{font:600 clamp(1.2rem,4vw,1.9rem) var(--disp);overflow-wrap:anywhere}</style>
+<section id="contact"><footer class="wrap">
+<h2>Contact</h2>
+<a class="mail" href="mailto:tanyen.909@gmail.com">tanyen.909@gmail.com</a>
+<p class="phone">Phone and Zalo: <a href="tel:+84382217010">(+84) 382 217 010</a></p>
+<div class="btns"><a class="btn main" href="https://zalo.me/0382217010">Chat on Zalo</a><a class="btn" href="tel:+84382217010">Call</a></div>
+<p>I am looking for a Data Analyst internship where I can build and evaluate data-driven tools.</p>
+</footer></section>
+</body></html>
