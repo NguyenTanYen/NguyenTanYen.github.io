@@ -40,7 +40,7 @@ h1{font-size:clamp(2.1rem,4.6vw,3.2rem);font-weight:700;letter-spacing:-.03em}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
 </style>
 <header class="wrap">
-<nav><b>&lt;TanYen /&gt;</b><div><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></div></nav>
+<nav><b>&lt;TanYen /&gt;</b><div><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a><a href="#hire"><span class="en">Hire me</span><span class="vi">Nhận job</span></a></div></nav>
 <div class="hero">
 <div>
 <h1>Nguyen Tan Yen</h1>
@@ -122,6 +122,39 @@ h1{font-size:clamp(2.1rem,4.6vw,3.2rem);font-weight:700;letter-spacing:-.03em}
 </div></section>
 
 <style>footer p{color:var(--mute);font-size:.9rem}footer .phone{color:var(--ink);font-size:1.1rem}footer .btns{margin-top:0}.mail{font:600 clamp(1.2rem,4vw,1.9rem) var(--disp);overflow-wrap:anywhere}</style>
+<style>
+html[lang=vi] .en,html:not([lang=vi]) .vi{display:none}
+#job{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px}
+#job label{display:grid;gap:6px;font-weight:500;align-content:start}
+#job input,#job select,#job textarea{width:100%;font:400 1rem var(--body);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+#job :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#job .full{grid-column:1/-1}#job .agree{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.9rem;color:var(--mute)}
+#job .agree input{width:18px;height:18px;flex:none;margin-top:3px}
+#job .acts{display:flex;flex-wrap:wrap;gap:12px}#job button{font:500 1rem var(--body);cursor:pointer;padding:10px 20px;border-radius:8px;border:1.5px solid var(--accent);background:none;color:var(--accent)}
+#job button[type=submit]{background:var(--accent);color:var(--bg)}
+@media(max-width:600px){#job{grid-template-columns:1fr}}
+</style>
+<section id="hire"><div class="wrap">
+<h2><span class="en">Hire me</span><span class="vi">Nhận job</span></h2>
+<p><span class="en">I take on freelance work. Tell me what you need and I will reply with questions and a quote.</span><span class="vi">Mình nhận dự án cá nhân. Bạn mô tả nhu cầu, mình sẽ liên hệ lại để trao đổi và báo giá.</span></p>
+<form id="job">
+<label for="jn"><span class="en">Your name</span><span class="vi">Họ tên</span><input id="jn" required maxlength="80" autocomplete="name"></label>
+<label for="jc"><span class="en">Email or phone / Zalo</span><span class="vi">Email hoặc SĐT / Zalo</span><input id="jc" required maxlength="100"></label>
+<label for="jt"><span class="en">Type of work</span><span class="vi">Loại công việc</span><select id="jt"><option>Website / API</option><option>Data analysis / Phân tích dữ liệu</option><option>Database / Data warehouse</option><option>Other / Khác</option></select></label>
+<label for="jb"><span class="en">Budget and deadline (optional)</span><span class="vi">Ngân sách, thời hạn (không bắt buộc)</span><input id="jb" maxlength="100"></label>
+<label for="jd" class="full"><span class="en">Describe the job</span><span class="vi">Mô tả công việc</span><textarea id="jd" rows="5" required maxlength="1200"></textarea></label>
+<label class="full agree" for="ja"><input type="checkbox" id="ja" required><span class="en">I agree that Tan Yen uses this information only to contact me and quote this job. It is not sold or shared. I can ask for it to be deleted at tanyen.909@gmail.com.</span><span class="vi">Tôi đồng ý để Tấn Yên dùng thông tin này chỉ để liên hệ và báo giá công việc. Thông tin không bị bán hay chia sẻ. Tôi có thể yêu cầu xóa qua tanyen.909@gmail.com.</span></label>
+<div class="full acts"><button type="submit"><span class="en">Send with Gmail</span><span class="vi">Gửi qua Gmail</span></button><button type="button" id="jz"><span class="en">Copy, then send on Zalo</span><span class="vi">Sao chép để gửi Zalo</span></button></div>
+<p class="full" id="js" role="status"></p>
+</form>
+</div></section>
+<script>
+(()=>{const F=document.getElementById('job'),$=i=>document.getElementById(i),vi=()=>document.documentElement.lang==='vi';
+const text=()=>[(vi()?'Họ tên: ':'Name: ')+$('jn').value,(vi()?'Liên hệ: ':'Contact: ')+$('jc').value,(vi()?'Loại việc: ':'Type: ')+$('jt').value,(vi()?'Ngân sách, thời hạn: ':'Budget, deadline: ')+$('jb').value,'',$('jd').value].join('\n');
+F.addEventListener('submit',e=>{e.preventDefault();window.open('https://mail.google.com/mail/?view=cm&fs=1&to=tanyen.909@gmail.com&su='+encodeURIComponent('[Job] '+$('jt').value+' - '+$('jn').value)+'&body='+encodeURIComponent(text()),'_blank','noopener');
+$('js').textContent=vi()?'Gmail đã mở ở tab mới. Bạn bấm Gửi trong đó thì mình mới nhận được.':'Gmail opened in a new tab. Press Send there so it reaches me.'});
+$('jz').onclick=async()=>{if(!F.reportValidity())return;try{await navigator.clipboard.writeText(text());$('js').innerHTML=(vi()?'Đã sao chép. Dán vào ':'Copied. Paste it into ')+'<a href="https://zalo.me/0382217010" target="_blank" rel="noopener">Zalo</a>.'}catch(e){$('js').textContent=vi()?'Không sao chép được, bạn dùng nút Gmail nhé.':'Copy failed, please use the Gmail button.'}}})();
+</script>
 <section id="contact"><footer class="wrap">
 <h2>Contact</h2>
 <ul class="ct">
@@ -139,7 +172,7 @@ h1{font-size:clamp(2.1rem,4.6vw,3.2rem);font-weight:700;letter-spacing:-.03em}
 '.role':['Ứng viên thực tập Data Analyst · TP. Hồ Chí Minh'],
 '.hero p':['Sinh viên năm 4 ngành Công nghệ thông tin, chuyên ngành Hệ thống thông tin tại HCM-UTE, dự kiến tốt nghiệp 08/2027. Tôi dùng Python và SQL để chuẩn bị dữ liệu, kiểm tra chất lượng, giải thích các kết quả bất thường, kèm kiểm thử tự động và tài liệu rõ ràng.'],
 '.hero .btn':['Xem dự án','GitHub','Kaggle','Liên hệ'],
-'h2':['Dự án','Kỹ năng','Học vấn và hoạt động','Liên hệ'],
+'h2':['Dự án','Kỹ năng','Học vấn và hoạt động','','Liên hệ'],
 '.proj h3':['Hệ thống đánh giá chuẩn đầu ra','Phân tích thị trường việc làm IT trên Hadoop','Kho dữ liệu Formula 1','Giải bài toán 8-Puzzle'],
 '.proj .meta p':['Đóng góp chính, nhóm 2 người<br>09–11/2026','Data Analyst','BI Developer','03–05/2025'],
 '.proj .meta a':['Xem trên GitHub','Xem trên GitHub','Xem trên GitHub','Xem trên GitHub','Xem demo'],
@@ -181,5 +214,12 @@ nav,nav div{align-items:center}
 .ct span{min-width:0;overflow-wrap:anywhere;font:500 1rem var(--disp)}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);gap:32px}.proj,.grid{grid-template-columns:minmax(0,1fr)}.hero .btns{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.hero p,.proj li,.grid p,#education .wrap>p,.tl small{text-align:left}.ct .btn{flex-basis:112px}}
+</style>
+<style>
+.ct{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ct li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.ct li:first-child{grid-column:1/-1}
+#job{max-width:none}
+@media(max-width:760px){.ct{grid-template-columns:minmax(0,1fr)}}
 </style>
 </body></html>
